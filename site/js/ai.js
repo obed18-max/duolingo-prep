@@ -33,7 +33,7 @@
     A.ai.sample = s; A.ai.ready = true;
     A.ai.explain = async (ctx, wrong, right, el) => {
       el.innerHTML = '<p class="muted">🤖 Claude réfléchit…</p>';
-      const prompt = `Tu es un coach d'anglais pour Obed, francophone (niveau B2, objectif 120 au Duolingo English Test).
+      const prompt = `Tu es un coach d'anglais pour Obed, francophone (niveau B2+, se prépare à ELIP 3 à l'University of Windsor, objectif 85 %).
 Phrase : "${ctx}"
 Mot attendu : "${right}". Obed a écrit : "${wrong}".
 En français, en 3 phrases courtes maximum : (1) pourquoi "${right}" est le bon mot ici (sens, collocation ou grammaire, avec le terme de grammaire français), (2) pourquoi "${wrong}" ne va pas, (3) une astuce pour s'en souvenir. Puis une autre phrase d'exemple en anglais avec "${right}". Pas de titre, pas de liste.`;

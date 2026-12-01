@@ -1,7 +1,7 @@
-# Mode d'emploi (pour Obed)
+# Mode d'emploi (pour Obed) — ELIP 3 Prep
 
 ## Utiliser l'app
-- Ouvre l'icône **DET Prep**, appuie sur **Continuer**, finis les 5 étapes du jour (≈ 30 min).
+- Commence par le **test de placement** (onglet Aujourd'hui). Ensuite, chaque jour : **Continuer**, 4 étapes (≈ 50 min). Un **examen blanc** par semaine, le week-end. Ton niveau en % par pilier est dans **Progrès** (75 % = réussite, 85 % = ton objectif).
 - **Parcours** : chaque exercice à volonté (Fill in the Blanks, Read and Complete, tes fautes, cognats…).
 - **Examen** : la section lecture en conditions réelles, la checklist du jour J, les pièges et les règles.
 - **Progrès** : ton % de réussite en lecture et ton carnet d'erreurs.

@@ -1,4 +1,14 @@
-# NOTES — DET Prep (organisation technique)
+# NOTES — ELIP 3 Prep (organisation technique)
+
+## v2.0.0 (1 déc. 2026) : refonte ELIP 3
+- Objectif : ELIP 3, University of Windsor, 22 févr. → 16 avr. 2027, réussite 75 % (exigence officielle master), objectif personnel 85 %.
+- Sources : uwindsor.ca/englishlanguagedevelopment (Level Outcomes, About ELIP), Graduate Studies admission requirements, lettre d'admission d'Obed (aucune donnée personnelle de la lettre dans le dépôt public).
+- `js/data/elip.js` : 4 textes (R1–R4) + 4 cours jumeaux (L1–L4) pour l'essai intégré, sujets d'essai, discussion, présentations, APA, paraphrase, registre, programme 12 semaines, grilles.
+- `js/modules/elip.js` : niveau par pilier (`S.lvl`, moyenne pondérée des 8 derniers), lecture, cours magistral (`sayLong` phrase par phrase), essais + grille auto (`autoScore`) ou Claude (`aiRubric`), paraphrase (3-grammes communs), oral (`scoreOral`), placement, examen blanc.
+- `js/elip-pages.js` remplace les onglets Parcours/Examen/Progrès ; `js/today.js` = plan ELIP en 4 étapes.
+- Clé de stockage : `elip_store` (l'ancienne `det_store` n'est plus lue).
+- Les modules DET restent comme entraînement (Parcours).
+
 
 ## Format du DET vérifié
 - Sources consultées le 14–15 nov. 2026 : Duolingo *Questions Guide 2026*, *Scoring Guide for Teachers 2026*,

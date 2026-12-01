@@ -150,9 +150,9 @@
         ${row('💡', 'Idée / Problème', 'note pour Claude', 'data-a="idea"', 'var(--orange);color:#fff')}
         ${row('💾', 'Sauvegarde', 'code à copier / restaurer', 'data-a="backup"', 'var(--green);color:#fff')}
         ${row('⚙️', 'Réglages', 'thème, texte, voix, son, chrono', 'data-a="settings"', '#8e8e93;color:#fff')}
-        ${row('🎯', 'Mon test', 'date, objectif, scores', 'data-a="mytest"', 'var(--accent);color:#fff')}</div>
+</div>
       <div class="list">${row('🔄', 'Repartir de zéro', 'garde tes réglages de voix', 'data-a="reset"', 'var(--red);color:#fff')}</div>
-      <p class="muted" style="text-align:center">DET Prep v${A.VERSION} · ton état reste dans ce navigateur, rien n'est envoyé sur un serveur.</p>`;
+      <p class="muted" style="text-align:center">ELIP 3 Prep v${A.VERSION} · ton état reste dans ce navigateur, rien n'est envoyé sur un serveur.</p>`;
     const act = { news: A.pages.news, idea, backup, settings, mytest, reset };
     A.$$('[data-a]', el).forEach(b => b.onclick = act[b.dataset.a]);
   };
@@ -170,7 +170,7 @@
       A.$('#ideaCopy', b).onclick = async () => {
         const n = get(); if (n.text) { A.S.notes.push(n); A.save(); }
         const all = A.S.notes.map(x => `- [${x.d} · écran ${x.screen} · v${x.v}] ${x.text}`).join('\n');
-        const txt = `DET Prep v${A.VERSION} — mes retours :\n${all}`;
+        const txt = `ELIP 3 Prep v${A.VERSION} — mes retours :\n${all}`;
         try { await navigator.clipboard.writeText(txt); A.toast('Copié : colle-le dans Claude'); } catch (e) { A.$('#ideaTx', b).value = txt; A.$('#ideaTx', b).select(); A.toast('Sélectionné : copie-le'); }
       };
     });
@@ -185,7 +185,7 @@
       <button class="btn sec" id="bkRestore" style="margin-top:10px">Restaurer ce code</button>`, async b => {
       const code = await A.exportCode(); A.$('#bkTx', b).value = code;
       A.$('#bkCopy', b).onclick = async () => { try { await navigator.clipboard.writeText(code); A.toast('Code copié'); } catch (e) { A.$('#bkTx', b).select(); } };
-      if (A.$('#bkDl', b)) A.$('#bkDl', b).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], { type: 'text/plain' })); a.download = 'det-prep-' + A.today() + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+      if (A.$('#bkDl', b)) A.$('#bkDl', b).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], { type: 'text/plain' })); a.download = 'elip-prep-' + A.today() + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
       A.$('#bkRestore', b).onclick = async () => {
         const v = A.$('#bkIn', b).value; if (!v.trim()) return;
         if (!(await A.ask('Remplacer ta progression actuelle par ce code ?', 'Remplacer', true))) return;

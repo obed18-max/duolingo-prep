@@ -1,7 +1,7 @@
 {
-  "name": "DET Prep · Obed",
-  "short_name": "DET Prep",
-  "description": "Entraînement au Duolingo English Test (objectif 120)",
+  "name": "ELIP 3 Prep · Obed",
+  "short_name": "ELIP 3",
+  "description": "Préparation à ELIP 3, University of Windsor (objectif 85 %)",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

@@ -1,41 +1,19 @@
 /* DET Prep — cœur : stockage, répétition espacée, carnet d'erreurs, interface, voix, sauvegarde. */
 (function () {
   'use strict';
-  const VERSION = '1.3.0';
+  const VERSION = '2.0.0';
   const CHANGELOG = [
-    ['1.3.0', '15 nov. 2026', [
-      'Examen blanc complet (≈ 1 h, ordre officiel) et diagnostic (≈ 15 min), avec une estimation sur 160 par compétence.',
-      'Grammaire C1 : 10 leçons (Comprendre → Écouter → Exercices → À dire) avec les pièges de francophone.',
-      'Vocabulaire académique : 128 mots en lots de 8, quiz avec révision des mots faibles.',
-      'Dictionnaire : touche un mot dans l\'histoire pour sa traduction, l\'écouter et l\'ajouter à tes mots.',
-      'Histoire à Windsor (3 épisodes, tu joues Obed au micro), Memory, appel en direct avec Claude (copie Claude).',
-      'Carte du parcours en 24 unités, badges, courbes par compétence dans Progrès.'
-    ]],
-    ['1.2.0', '15 nov. 2026', [
-      'Écriture : Writing Sample, Interactive Writing, Write About the Photo, avec compteur de mots, objectif et rythme en direct.',
-      'Détecteur de TES fautes (adjectifs en -s, majuscules, that why, raise/rise, calques, phrase d\'annonce…) après chaque écrit.',
-      'Oral : Interactive Speaking avec le bouton Record Now (oubli = 0), Speak About the Photo, Read Then Speak, Speaking Sample.',
-      'Shadowing et prononciation (th, h, ship/sheep, accent de mot, -ed). Ton enregistrement reste sur ton téléphone.',
-      'Écoute : Listen and Type (3 écoutes, correction mot à mot) et Interactive Listening (compléter, répondre, résumer).',
-      'Interactive Reading : 5 tâches, chrono partagé de 7 min 30.',
-      'Plan du jour en 6 étapes qui alterne lecture, écrit, oral et écoute.'
-    ]],
-    ['1.1.0', '15 nov. 2026', [
-      'Copie dans Claude : voix Claude, bouton « 🤖 Explique-moi » sur chaque erreur, sauvegarde automatique.',
-      'Fenêtres de confirmation intégrées à l\'app (au lieu de celles du navigateur).',
-      'Les trous sont soulignés lettre par lettre, comme au vrai test.'
-    ]],
-    ['1.0.0', '15 nov. 2026', [
-      'Squelette de l\'app : Aujourd\'hui, Parcours, Examen, Progrès, Plus (thème clair/sombre, installable).',
-      'Fill in the Blanks (20 s) et Read and Complete (3 min) avec correction lettre par lettre.',
-      'Habitude « Relis la phrase » : avant de valider, tu relis la phrase avec tes mots.',
-      'Pièges de sens : quand tu écris un mot qui ressemble (modern/modest), l\'app te le signale.',
-      'Mes fautes : 8 familles tirées de tes copies, en répétition espacée.',
-      'Cognats et faux amis pour le Read and Select.',
-      'Carnet d\'erreurs, plan du jour, compte à rebours jusqu\'au test, sauvegarde par code.'
+    ['2.0.0', '1 déc. 2026', [
+      'Nouvelle app ELIP 3 Prep : tout est centré sur ELIP 3 (22 février → 16 avril 2027), objectif 85 %.',
+      'Niveau estimé en % dans 5 piliers (lecture, écoute, écriture, oral, compétences académiques), avec les barres 75 % et 85 %.',
+      'Test de placement, examen blanc ELIP hebdomadaire, programme de 12 semaines jusqu\'au 22 février.',
+      'Lecture analytique (TOEFL/IELTS : idée principale, inférence, Vrai/Faux/Non mentionné), cours magistraux avec prise de notes.',
+      'Essai argumentatif, paragraphe, essai intégré texte + cours (CAEL/TOEFL), notés avec une grille de type ELIP.',
+      'Discussion « building on », mini-présentations, APA 7, paraphrase avec détecteur de plagiat, registre académique.',
+      'Tes fautes habituelles, la grammaire C1 et le vocabulaire académique sont gardés ; les exercices DET restent comme entraînement.'
     ]]
   ];
-  const KEY = 'det_store';
+  const KEY = 'elip_store';
   const INT = [1, 3, 7, 15, 30, 60, 120]; // jours
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -57,7 +35,7 @@
   const DEFAULT = () => ({
     v: 1, created: today(),
     settings: { theme: 'auto', size: 'm', sound: true, rate: 0.95, voice: '', mascot: true, timer: true, reread: true },
-    profile: { goal: 120, testDate: '2026-11-22', best: { listening: 115, speaking: 105, writing: 105, reading: 95 } },
+    profile: { goal: 85, best: { listening: 110, speaking: 105, writing: 105, reading: 115 } },
     points: 0, streak: { n: 0, last: '' }, days: {},
     srs: {}, errors: [], seen: {}, hist: [], active: {}, notes: [], checklist: {}, lastVersion: ''
   });
@@ -116,7 +94,8 @@
     'faux-ami': ['Faux ami', '🎭'],
     cognat: ['Cognat non reconnu', '🔍'],
     remplissage: ['Phrase de remplissage / piège', '🫧'],
-    ponctuation: ['Ponctuation', '❗']
+    ponctuation: ['Ponctuation', '❗'],
+    registre: ['Registre académique', '🎩']
   };
   function logError(e) {
     S.errors.push(Object.assign({ t: Date.now(), d: today() }, e));
@@ -291,7 +270,7 @@
   function renderHeader() { $('#streak').textContent = '🔥 ' + (S.streak.last >= addDays(today(), -1) ? S.streak.n : 0); }
 
   /* ---------- navigation ---------- */
-  const TITLES = { today: 'Aujourd\'hui', path: 'Parcours', exam: 'Examen', progress: 'Progrès', more: 'Plus' };
+  const TITLES = { today: 'ELIP 3 Prep', path: 'Parcours', exam: 'Examen', progress: 'Progrès', more: 'Plus' };
   const pages = {};
   let current = 'today';
   function show(tab) {
