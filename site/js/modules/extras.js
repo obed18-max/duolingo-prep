@@ -108,26 +108,26 @@
 
   /* ---------- Appel en direct (IA de Claude) ---------- */
   const CALL = {
-    prof: ['👨‍🏫 Le prof', 'You are an English teacher for Obed (French speaker, B2, target 120 on the Duolingo English Test). Keep each reply under 45 words. After each of his messages: first give a short correction in French of his mistakes (if any), starting with "Correction :", then continue the conversation in English with one question.'],
-    libre: ['💬 Discussion libre', 'You are a friendly Canadian student chatting with Obed. Keep replies under 35 words, natural spoken English, and always end with a question. Do not correct him.'],
-    role: ['🎭 Jeu de rôle', 'Role-play: you are a housing officer at the University of Windsor and Obed is a new international student looking for a room. Stay in character, replies under 35 words, end with a question.'],
-    det: ['🎓 Oral du DET', 'You are the Duolingo English Test "Interactive Speaking" interviewer. Ask one question at a time (max 22 words) about everyday topics, adapting to his previous answer. After 6 questions, give in French a short evaluation (fluency, vocabulary, grammar) and an estimated level.']
+    prof: ['👨‍🏫 The teacher', 'You are an English teacher for Obed (French speaker, B2, target 120 on the Duolingo English Test). Keep each reply under 45 words. After each of his messages: first give a short correction in simple English of his mistakes (if any), starting with "Correction:", then continue the conversation in English with one question.'],
+    libre: ['💬 Free conversation', 'You are a friendly Canadian student chatting with Obed. Keep replies under 35 words, natural spoken English, and always end with a question. Do not correct him.'],
+    role: ['🎭 Role-play', 'Role-play: you are a housing officer at the University of Windsor and Obed is a new international student looking for a room. Stay in character, replies under 35 words, end with a question.'],
+    det: ['🎓 Speaking test practice', 'You are the Duolingo English Test "Interactive Speaking" interviewer. Ask one question at a time (max 22 words) about everyday topics, adapting to his previous answer. After 6 questions, give a short evaluation in simple English (fluency, vocabulary, grammar) and an estimated level.']
   };
   function call(opts = {}) {
-    if (!(A.ai && A.ai.sample)) { A.sheet(`<div class="shd"><h2>📞 Appel en direct</h2><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Fermer</button></div><p>L'appel en direct utilise l'IA de Claude : ouvre la <b>copie de l'app dans Claude</b> pour l'utiliser. Ici, entraîne-toi avec l'Interactive Speaking, qui fonctionne sans IA.</p>`); return; }
+    if (!(A.ai && A.ai.sample)) { A.sheet(`<div class="shd"><h2>📞 Live call</h2><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Close</button></div><p>The live call uses Claude's AI: open the <b>Claude version of the app</b> to use it. Here, practise with the academic discussion, which works without AI.</p>`); return; }
     let mode = null; const msgs = [];
     A.runner.open({
       dirty: () => msgs.length > 0,
       render(body, foot) {
         A.runner.timer(null);
         if (!mode) {
-          body.innerHTML = `<div class="instr">📞 Type d'appel</div>${Object.entries(CALL).map(([k, v]) => `<button class="choice" data-m="${k}"><b>${v[0]}</b></button>`).join('')}`;
+          body.innerHTML = `<div class="instr">📞 Type of call</div>${Object.entries(CALL).map(([k, v]) => `<button class="choice" data-m="${k}"><b>${v[0]}</b></button>`).join('')}`;
           foot.innerHTML = '';
           A.$$('[data-m]', body).forEach(b => b.onclick = async () => { mode = b.dataset.m; this.render(body, foot); await reply('(The call starts. Greet Obed and ask your first question.)'); });
           return;
         }
         body.innerHTML = `<div class="instr">${CALL[mode][0]}</div><div id="callLog"></div><div id="callLive" class="muted"></div>`;
-        foot.innerHTML = `<div class="btns"><input type="text" id="callTx" placeholder="Écris ou parle…" autocomplete="off" style="flex:2"><button class="btn red" id="callMic" style="flex:0 0 56px">🎙️</button><button class="btn" id="callSend" style="flex:0 0 64px">➤</button></div>`;
+        foot.innerHTML = `<div class="btns"><input type="text" id="callTx" placeholder="Type or speak…" autocomplete="off" style="flex:2"><button class="btn red" id="callMic" style="flex:0 0 56px">🎙️</button><button class="btn" id="callSend" style="flex:0 0 64px">➤</button></div>`;
         draw();
         const send = () => { const v = A.$('#callTx').value.trim(); if (!v) return; A.$('#callTx').value = ''; reply(v); };
         A.$('#callSend').onclick = send; A.$('#callTx').onkeydown = e => { if (e.key === 'Enter') send(); };
@@ -135,7 +135,7 @@
         A.$('#callMic').onclick = async () => {
           if (!ctl) { A.$('#callMic').textContent = '■'; ctl = await M.prod.record(t => A.$('#callLive').textContent = t); return; }
           const r = await ctl.stop(); ctl = null; A.$('#callMic').textContent = '🎙️'; A.$('#callLive').textContent = ''; M.prod.keepUrl(r.url);
-          if (r.text) reply(r.text); else A.toast('Je n\'ai rien entendu');
+          if (r.text) reply(r.text); else A.toast('I did not hear anything');
         };
       }
     });
@@ -148,7 +148,7 @@
         msgs.push({ role: 'assistant', content: r.text.trim() }); draw();
         const toSay = r.text.replace(/Correction\s*:[^\n]*\n?/i, '');
         A.speak(toSay);
-      } catch (e) { msgs.push({ role: 'assistant', content: '(IA indisponible pour le moment)' }); draw(); }
+      } catch (e) { msgs.push({ role: 'assistant', content: '(AI not available right now)' }); draw(); }
     }
   }
 

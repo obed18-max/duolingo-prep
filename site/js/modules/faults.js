@@ -6,9 +6,9 @@
   const strip = w => w.replace(/[^A-Za-z'’]/g, '');
 
   function lessonHtml(f) {
-    return `<h2>${f.icon} ${esc(f.title)}</h2><p class="muted">Relevé dans tes copies : ${esc(f.seen)}</p>
+    return `<h2>${f.icon} ${esc(f.title)}</h2><p class="muted">Found in your writing: ${esc(f.seen)}</p>
       <div class="card">${f.rule}</div>
-      ${f.ex ? `<table><tr><th>✕ Ce que tu écrivais</th><th>✓ La bonne forme</th></tr>${f.ex.map(e => `<tr><td style="color:var(--red)">${esc(e[0])}</td><td style="color:var(--green);font-weight:600">${esc(e[1])}</td></tr>`).join('')}</table>` : ''}`;
+      ${f.ex ? `<table><tr><th>✕ What you wrote</th><th>✓ The correct form</th></tr>${f.ex.map(e => `<tr><td style="color:var(--red)">${esc(e[0])}</td><td style="color:var(--green);font-weight:600">${esc(e[1])}</td></tr>`).join('')}</table>` : ''}`;
   }
 
   // Choisir la famille du jour : la plus fragile d'abord, puis celle qui est due
@@ -36,8 +36,8 @@
         A.runner.timer(null);
         if (opts.lesson && idx === 0 && !mod._lessonShown) {
           mod._lessonShown = true;
-          body.innerHTML = lessonHtml(opts.lesson) + `<p class="muted">Ensuite : ${items.length} phrases. Touche le mot faux, ou « Aucune faute ».</p>`;
-          foot.innerHTML = '<button class="btn" id="fGo">J\'ai compris, on s\'entraîne</button>';
+          body.innerHTML = lessonHtml(opts.lesson) + `<p class="muted">Next: ${items.length} sentences. Tap the wrong word, or "No mistake".</p>`;
+          foot.innerHTML = '<button class="btn" id="fGo">Got it, let\'s practise</button>';
           A.$('#fGo').onclick = () => mod.render(body, foot);
           return;
         }
@@ -46,11 +46,11 @@
         A.runner.progress(idx / queue.length);
         if (it.fam.choice) return choice(body, foot, q);
         const toks = it.s.split(' ');
-        body.innerHTML = `<div class="instr">Trouve la faute.</div><div class="card muted" style="padding:10px 14px">Touche le <b>mot faux</b>. Attention : certaines phrases sont <b>correctes</b> → appuie alors sur <b>« ✓ Aucune faute »</b> en bas.</div><p class="muted">${it.fam.icon} ${esc(it.fam.title)}</p>
-          ${q.retry ? '<div class="fb warn">On réessaie cette phrase.</div>' : ''}
+        body.innerHTML = `<div class="instr">Find the mistake.</div><div class="card muted" style="padding:10px 14px">Tap the <b>wrong word</b>. Careful: some sentences are <b>correct</b> → then tap <b>"✓ No mistake"</b> at the bottom.</div><p class="muted">${it.fam.icon} ${esc(it.fam.title)}</p>
+          ${q.retry ? '<div class="fb warn">Let\'s try this sentence again.</div>' : ''}
           <div class="card" style="font-size:1.15em;line-height:2.2">${toks.map((t, k) => `<button class="chip" data-k="${k}">${esc(t)}</button>`).join(' ')}</div>
           <div id="fFb"></div>`;
-        foot.innerHTML = '<button class="btn green" id="fNone">✓ Aucune faute : la phrase est correcte</button>';
+        foot.innerHTML = '<button class="btn green" id="fNone">✓ No mistake: the sentence is correct</button>';
         let done = false;
         const answer = k => {
           if (done) return; done = true;
@@ -66,10 +66,10 @@
             if (!q.retry) queue.splice(Math.min(idx + 3, queue.length), 0, { it, retry: true });
           }
           if (!q.retry || right) A.srs.grade(it.id, right);
-          A.$('#fFb').innerHTML = `<div class="fb ${right ? 'ok' : 'ko'}"><h3>${right ? '✓ Bien vu' : '✕ Pas tout à fait'}</h3>
-            ${it.bad ? `<p><s style="color:var(--red)">${esc(it.bad)}</s> → <b style="color:var(--green)">${esc(it.fix)}</b></p><p>✓ ${esc(corrected)}</p>` : `<p>Cette phrase était <b>correcte</b> : il fallait appuyer sur « ✓ Aucune faute ».</p><p>✓ ${esc(it.s)}</p><p class="muted">Ce piège t'entraîne à ne pas « corriger » ce qui est juste, comme au moment de relire ton essai.</p>`}
+          A.$('#fFb').innerHTML = `<div class="fb ${right ? 'ok' : 'ko'}"><h3>${right ? '✓ Well spotted' : '✕ Not quite'}</h3>
+            ${it.bad ? `<p><s style="color:var(--red)">${esc(it.bad)}</s> → <b style="color:var(--green)">${esc(it.fix)}</b></p><p>✓ ${esc(corrected)}</p>` : `<p>This sentence was <b>correct</b>: you needed to tap "✓ No mistake".</p><p>✓ ${esc(it.s)}</p><p class="muted">This trap trains you not to "correct" what is already right, as when you proofread your essay.</p>`}
             ${!right && it.bad ? `<p class="muted">${it.fam.rule}</p>` : ''}</div>`;
-          foot.innerHTML = `<button class="btn ${right ? 'green' : ''}" id="fNext">Continuer</button>`;
+          foot.innerHTML = `<button class="btn ${right ? 'green' : ''}" id="fNext">Continue</button>`;
           A.$('#fNext').onclick = () => { idx++; mod.render(body, foot); };
         };
         A.$$('.chip', body).forEach(c => c.onclick = () => answer(+c.dataset.k));
@@ -87,15 +87,15 @@
         if (right) { ok++; A.addPoints(10); A.beep(true); } else { A.beep(false); A.logError({ cat: it.fam.cat, src: 'faute', wrong: it.opts[k], right: it.opts[it.a], ctx: it.q, why: it.why, ref: it.id }); }
         A.srs.grade(it.id, right);
         A.$('#fFb').innerHTML = `<div class="fb ${right ? 'ok' : 'ko'}"><h3>${right ? '✓ Oui' : '✕ Non'}</h3><p>${esc(it.why)}</p></div>`;
-        foot.innerHTML = `<button class="btn" id="fNext">Continuer</button>`;
+        foot.innerHTML = `<button class="btn" id="fNext">Continue</button>`;
         A.$('#fNext').onclick = () => { idx++; mod.render(body, foot); };
       });
     }
     function end(body, foot) {
       A.runner.progress(1);
-      body.innerHTML = `<div style="text-align:center;margin-top:24px">${A.mascot(true)}<h2>Bravo</h2><p style="font-size:2em;font-weight:800">${ok}/${queue.length}</p>
-        <p class="muted">Les phrases ratées reviennent demain, puis dans 3, 7, 15 jours…</p></div>`;
-      foot.innerHTML = '<button class="btn" id="fEnd">Terminer</button>';
+      body.innerHTML = `<div style="text-align:center;margin-top:24px">${A.mascot(true)}<h2>Well done</h2><p style="font-size:2em;font-weight:800">${ok}/${queue.length}</p>
+        <p class="muted">Missed sentences come back tomorrow, then in 3, 7, 15 days…</p></div>`;
+      foot.innerHTML = '<button class="btn" id="fEnd">Finish</button>';
       A.$('#fEnd').onclick = () => { A.record('writing', ok, queue.length); A.runner.close(true); if (opts.onDone) opts.onDone(); };
     }
     A.runner.open(mod);
@@ -113,21 +113,21 @@
 
   /* --- leçons liées aux erreurs --- */
   const lessons = {
-    show(f) { A.sheet(`<div class="shd"><span></span><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Fermer</button></div>` + lessonHtml(f)); },
+    show(f) { A.sheet(`<div class="shd"><span></span><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Close</button></div>` + lessonHtml(f)); },
     tips(key, title) {
-      A.sheet(`<div class="shd"><h2>${esc(title)}</h2><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Fermer</button></div>
+      A.sheet(`<div class="shd"><h2>${esc(title)}</h2><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Close</button></div>
         <ul>${DET.tips[key].map(t => `<li style="margin:8px 0">${t}</li>`).join('')}</ul>`);
     },
     collocs() {
-      A.sheet(`<div class="shd"><h2>🔗 Collocations clés</h2><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Fermer</button></div>
-        <p class="muted">Des mots qui vont toujours ensemble. Apprends-les en bloc, pas mot par mot.</p>
-        <table>${COLLOCS.map(c => `<tr><td><b>${esc(c[0])}</b> <button class="icbtn" style="min-height:30px;min-width:30px;display:inline-grid" aria-label="Écouter" onclick="App.speak('${c[0].replace(/'/g, '')}')">▶</button></td><td>${esc(c[1])}</td></tr>`).join('')}</table>`);
+      A.sheet(`<div class="shd"><h2>🔗 Key collocations</h2><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Close</button></div>
+        <p class="muted">Words that always go together. Learn them as a block, not word by word.</p>
+        <table>${COLLOCS.map(c => `<tr><td><b>${esc(c[0])}</b> <button class="icbtn" style="min-height:30px;min-width:30px;display:inline-grid" aria-label="Listen" onclick="App.speak('${c[0].replace(/'/g, '')}')">▶</button></td><td>${esc(c[1])}</td></tr>`).join('')}</table>`);
     },
     forItem(it) {
       if (it.k === 'c') return this.collocs();
       if (/raise|rise/.test(it.s) && it.trap && it.trap.some(t => /ri?ai?se|rose/.test(t))) return this.show(FAULTS.find(f => f.id === 'raise-rise'));
       if (it.k === 'v') return A.modules.cognates.sheet();
-      return this.tips('fib', 'Fill in the Blanks : la méthode');
+      return this.tips('fib', 'Fill in the Blanks: the method');
     }
   };
 

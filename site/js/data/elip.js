@@ -3,11 +3,11 @@
 window.ELIP = {
   start: '2027-02-22', end: '2027-04-16', pass: 75, goal: 85,
   outcomes: [
-    ['Lecture', 'Comprendre et analyser des textes variés sur des sujets académiques.'],
-    ['Écriture', 'Évaluer des questions importantes et écrire de façon persuasive sur des sujets académiques et professionnels.'],
-    ['Écoute', 'Comprendre de longs exposés oraux et évaluer les arguments de façon critique pour les utiliser dans une argumentation.'],
-    ['Oral', 'Discuter de sujets académiques en évaluant les idées des autres et en s\'appuyant dessus, avec un sens précis.'],
-    ['Compétences académiques', 'Langue fluide et précise, conscience des points de vue différents, usage stratégique des compétences académiques (dont APA).']
+    ['Reading', 'Understand and analyze a variety of texts across a range of academic topics.'],
+    ['Writing', 'Evaluate significant issues and write persuasively on professional and academic topics.'],
+    ['Listening', 'Understand extended spoken information on academic topics and critically evaluate points for use in argumentation.'],
+    ['Speaking', 'Discuss academic and professional topics, assessing and building on others\' ideas while conveying precise meaning.'],
+    ['Academic skills', 'Fluent, accurate language, awareness of diverse perspectives, and strategic use of academic skills (including APA).']
   ]
 };
 
@@ -21,14 +21,14 @@ window.EREAD = [
       'Finally, car-free centres can improve the quality of urban life. Streets that were once dominated by traffic become spaces for cafés, markets and public events. Residents report feeling safer, and children can move around more independently.',
       'For these reasons, many urban planners now regard car-free centres not as an experiment, but as a model that other cities should follow.'],
     q: [
-      { k: 'main', q: 'What is the main purpose of the passage?', o: ['To present the arguments in favour of car-free city centres', 'To explain how Oslo designed its parking system', 'To compare pollution levels in European cities', 'To criticise shop owners who oppose new policies'], a: 0, w: 'Le texte présente 3 avantages et conclut que c\'est un modèle : c\'est un texte favorable.' },
-      { k: 'detail', q: 'According to paragraph 2, why does cleaner air matter?', o: ['It reduces illness and pressure on health systems', 'It attracts more tourists', 'It lowers the price of housing', 'It makes public transport faster'], a: 0, w: 'Phrase : « fewer cases of asthma and heart disease… reduces pressure on public health systems ».' },
-      { k: 'tfng', q: 'Pedestrians spend more money per visit than drivers.', o: ['True', 'False', 'Not Given'], a: 1, w: 'Faux : chaque visite est plus PETITE (« even if each visit is smaller »), c\'est sur un mois qu\'ils dépensent plus.' },
-      { k: 'tfng', q: 'Ghent introduced its zones before Oslo removed its parking spaces.', o: ['True', 'False', 'Not Given'], a: 2, w: 'Le texte ne donne pas l\'ordre chronologique : Not Given.' },
-      { k: 'vocab', q: 'In paragraph 4, the word "dominated" is closest in meaning to:', o: ['controlled', 'decorated', 'avoided', 'repaired'], a: 0, w: 'dominated by traffic = contrôlé, occupé par la circulation.' },
-      { k: 'infer', q: 'What can be inferred about shop owners?', o: ['Their fears about losing customers may not be justified', 'They all support car-free zones', 'They prefer customers who drive', 'They organise most public events'], a: 0, w: '« research suggests the opposite » de leur crainte : elle n\'est probablement pas justifiée.' },
-      { k: 'purpose', q: 'Why does the author mention children in paragraph 4?', o: ['To illustrate how life becomes safer and more independent', 'To show that schools are moving to city centres', 'To argue that children cause traffic', 'To introduce a new topic about education'], a: 0, w: 'Exemple concret de l\'amélioration de la qualité de vie.' },
-      { k: 'summary', q: 'Complete: Supporters claim car-free centres improve air quality, help local ______ and make streets more pleasant.', o: ['businesses', 'drivers', 'factories', 'hospitals'], a: 0, w: 'Paragraphe 3 : les commerces locaux (local shops).' }] },
+      { k: 'main', q: 'What is the main purpose of the passage?', o: ['To present the arguments in favour of car-free city centres', 'To explain how Oslo designed its parking system', 'To compare pollution levels in European cities', 'To criticise shop owners who oppose new policies'], a: 0, w: 'The text presents 3 benefits and concludes that it is a model: it supports the idea.' },
+      { k: 'detail', q: 'According to paragraph 2, why does cleaner air matter?', o: ['It reduces illness and pressure on health systems', 'It attracts more tourists', 'It lowers the price of housing', 'It makes public transport faster'], a: 0, w: 'Sentence: "fewer cases of asthma and heart disease… reduces pressure on public health systems".' },
+      { k: 'tfng', q: 'Pedestrians spend more money per visit than drivers.', o: ['True', 'False', 'Not Given'], a: 1, w: 'False: each visit is SMALLER ("even if each visit is smaller"); they spend more over a month.' },
+      { k: 'tfng', q: 'Ghent introduced its zones before Oslo removed its parking spaces.', o: ['True', 'False', 'Not Given'], a: 2, w: 'The text does not give the order of events: Not Given.' },
+      { k: 'vocab', q: 'In paragraph 4, the word "dominated" is closest in meaning to:', o: ['controlled', 'decorated', 'avoided', 'repaired'], a: 0, w: 'dominated by traffic = controlled, taken over by traffic.' },
+      { k: 'infer', q: 'What can be inferred about shop owners?', o: ['Their fears about losing customers may not be justified', 'They all support car-free zones', 'They prefer customers who drive', 'They organise most public events'], a: 0, w: '"research suggests the opposite" of their fear: it is probably not justified.' },
+      { k: 'purpose', q: 'Why does the author mention children in paragraph 4?', o: ['To illustrate how life becomes safer and more independent', 'To show that schools are moving to city centres', 'To argue that children cause traffic', 'To introduce a new topic about education'], a: 0, w: 'A concrete example of a better quality of life.' },
+      { k: 'summary', q: 'Complete: Supporters claim car-free centres improve air quality, help local ______ and make streets more pleasant.', o: ['businesses', 'drivers', 'factories', 'hospitals'], a: 0, w: 'Paragraph 3: local shops.' }] },
   { id: 'R2', t: 'The Case for a Four-Day Working Week', topic: 'work',
     p: [
       'In several countries, companies have recently tested a four-day working week in which employees work thirty-two hours for the same salary. The results of these trials have attracted considerable attention.',
@@ -37,14 +37,14 @@ window.EREAD = [
       'Critics, however, point out that the trials mainly involved office-based companies that chose to take part, which may have made success more likely. Whether the model would work in hospitals, factories or schools remains an open question.',
       'Despite these doubts, the evidence so far suggests that working fewer hours does not necessarily mean producing less.'],
     q: [
-      { k: 'main', q: 'Which statement best expresses the main idea?', o: ['Early evidence suggests a four-day week can work, although questions remain', 'A four-day week reduces salaries', 'Hospitals have already adopted a four-day week', 'Recruiting new workers is expensive'], a: 0, w: 'Résultats positifs + limites (paragraphe 4) + conclusion prudente.' },
-      { k: 'detail', q: 'According to the passage, why did companies save money?', o: ['Fewer employees resigned', 'Salaries were reduced', 'Offices were closed permanently', 'Taxes were lower'], a: 0, w: '« fewer of them resigned, which saved companies the high cost of recruiting ».' },
-      { k: 'tfng', q: 'In the UK trial, all companies reported higher productivity.', o: ['True', 'False', 'Not Given'], a: 1, w: '« most… stable or even increased » : pas toutes, et pas toujours plus haute.' },
-      { k: 'tfng', q: 'Employees in the trial took fewer sick days.', o: ['True', 'False', 'Not Given'], a: 0, w: 'Écrit tel quel au paragraphe 2.' },
-      { k: 'infer', q: 'Why might the critics\' point weaken the results?', o: ['The companies were not a representative sample', 'The trial lasted too long', 'Employees lied about stress', 'The trial took place only in hospitals'], a: 0, w: 'Entreprises volontaires et de bureau = échantillon non représentatif (biais de sélection).' },
-      { k: 'vocab', q: '"distribute work more fairly" — "fairly" means:', o: ['in a just and equal way', 'quite', 'quickly', 'with beauty'], a: 0, w: 'fairly = équitablement ici (≠ fairly = assez dans « fairly good »).' },
-      { k: 'purpose', q: 'What is the function of paragraph 4?', o: ['To present a limitation of the evidence', 'To give a new advantage', 'To describe the UK trial in detail', 'To conclude the passage'], a: 0, w: '« Critics, however » : limite / contre-argument.' },
-      { k: 'summary', q: 'Complete: Shorter weeks could reduce commuting and energy use, and may create jobs for the ______.', o: ['unemployed', 'managers', 'critics', 'students'], a: 0, w: '« opportunities for people who are currently unemployed ».' }] },
+      { k: 'main', q: 'Which statement best expresses the main idea?', o: ['Early evidence suggests a four-day week can work, although questions remain', 'A four-day week reduces salaries', 'Hospitals have already adopted a four-day week', 'Recruiting new workers is expensive'], a: 0, w: 'Positive results + limitations (paragraph 4) + a cautious conclusion.' },
+      { k: 'detail', q: 'According to the passage, why did companies save money?', o: ['Fewer employees resigned', 'Salaries were reduced', 'Offices were closed permanently', 'Taxes were lower'], a: 0, w: '"fewer of them resigned, which saved companies the high cost of recruiting".' },
+      { k: 'tfng', q: 'In the UK trial, all companies reported higher productivity.', o: ['True', 'False', 'Not Given'], a: 1, w: '"most… stable or even increased": not all, and not always higher.' },
+      { k: 'tfng', q: 'Employees in the trial took fewer sick days.', o: ['True', 'False', 'Not Given'], a: 0, w: 'Stated directly in paragraph 2.' },
+      { k: 'infer', q: 'Why might the critics\' point weaken the results?', o: ['The companies were not a representative sample', 'The trial lasted too long', 'Employees lied about stress', 'The trial took place only in hospitals'], a: 0, w: 'Volunteer, office-based companies = not a representative sample (selection bias).' },
+      { k: 'vocab', q: '"distribute work more fairly" — "fairly" means:', o: ['in a just and equal way', 'quite', 'quickly', 'with beauty'], a: 0, w: 'fairly = in a just way here (≠ fairly = quite, as in "fairly good").' },
+      { k: 'purpose', q: 'What is the function of paragraph 4?', o: ['To present a limitation of the evidence', 'To give a new advantage', 'To describe the UK trial in detail', 'To conclude the passage'], a: 0, w: '"Critics, however": a limitation / counter-argument.' },
+      { k: 'summary', q: 'Complete: Shorter weeks could reduce commuting and energy use, and may create jobs for the ______.', o: ['unemployed', 'managers', 'critics', 'students'], a: 0, w: '"opportunities for people who are currently unemployed".' }] },
   { id: 'R3', t: 'Lithium Mining and the Energy Transition', topic: 'mining',
     p: [
       'The global shift towards electric vehicles has created an enormous demand for lithium, a light metal used in rechargeable batteries. Most of the world\'s lithium comes from Australia, where it is mined from rock, and from the salt flats of Chile and Argentina, where it is extracted from underground water.',
@@ -53,14 +53,14 @@ window.EREAD = [
       'Another solution is recycling. Old batteries contain significant amounts of lithium, cobalt and nickel. If recycling rates increase, the need for new mining could fall considerably in the coming decades.',
       'The energy transition therefore faces a paradox: technologies designed to protect the environment depend on materials whose extraction can harm it.'],
     q: [
-      { k: 'main', q: 'What paradox does the author describe?', o: ['Green technologies rely on mining that can damage the environment', 'Lithium is both light and heavy', 'Recycling is cheaper than mining', 'Farmers use more water than mines'], a: 0, w: 'Dernier paragraphe : la contradiction centrale du texte.' },
-      { k: 'detail', q: 'Why is the evaporation method criticised?', o: ['It consumes a lot of water in very dry areas', 'It is too expensive', 'It produces too little lithium', 'It is only used in Australia'], a: 0, w: '« uses vast quantities of water in some of the driest regions ».' },
-      { k: 'tfng', q: 'Direct lithium extraction is already widely used.', o: ['True', 'False', 'Not Given'], a: 1, w: '« have not yet been used on a large scale ».' },
-      { k: 'tfng', q: 'Australia produces more lithium than Chile.', o: ['True', 'False', 'Not Given'], a: 2, w: 'Le texte ne compare pas les quantités.' },
-      { k: 'vocab', q: '"shrinking" in paragraph 2 means:', o: ['becoming smaller', 'becoming dirty', 'becoming expensive', 'becoming frozen'], a: 0, w: 'shrink = rétrécir, diminuer.' },
-      { k: 'infer', q: 'What does the author imply about recycling?', o: ['It could reduce future mining if more batteries are recycled', 'It is already sufficient', 'It is dangerous', 'It only recovers lithium'], a: 0, w: '« If recycling rates increase, the need for new mining could fall ».' },
-      { k: 'purpose', q: 'Why does the author mention farmers and indigenous communities?', o: ['To show who is affected by water loss', 'To explain how lithium is sold', 'To praise mining companies', 'To describe battery recycling'], a: 0, w: 'Exemple de personnes touchées par la baisse d\'eau.' },
-      { k: 'summary', q: 'Complete: Proposed solutions include new extraction technologies and battery ______.', o: ['recycling', 'evaporation', 'exports', 'pricing'], a: 0, w: 'Paragraphe 4.' }] },
+      { k: 'main', q: 'What paradox does the author describe?', o: ['Green technologies rely on mining that can damage the environment', 'Lithium is both light and heavy', 'Recycling is cheaper than mining', 'Farmers use more water than mines'], a: 0, w: 'Last paragraph: the central contradiction of the text.' },
+      { k: 'detail', q: 'Why is the evaporation method criticised?', o: ['It consumes a lot of water in very dry areas', 'It is too expensive', 'It produces too little lithium', 'It is only used in Australia'], a: 0, w: '"uses vast quantities of water in some of the driest regions".' },
+      { k: 'tfng', q: 'Direct lithium extraction is already widely used.', o: ['True', 'False', 'Not Given'], a: 1, w: '"have not yet been used on a large scale".' },
+      { k: 'tfng', q: 'Australia produces more lithium than Chile.', o: ['True', 'False', 'Not Given'], a: 2, w: 'The text does not compare quantities.' },
+      { k: 'vocab', q: '"shrinking" in paragraph 2 means:', o: ['becoming smaller', 'becoming dirty', 'becoming expensive', 'becoming frozen'], a: 0, w: 'shrink = become smaller.' },
+      { k: 'infer', q: 'What does the author imply about recycling?', o: ['It could reduce future mining if more batteries are recycled', 'It is already sufficient', 'It is dangerous', 'It only recovers lithium'], a: 0, w: '"If recycling rates increase, the need for new mining could fall".' },
+      { k: 'purpose', q: 'Why does the author mention farmers and indigenous communities?', o: ['To show who is affected by water loss', 'To explain how lithium is sold', 'To praise mining companies', 'To describe battery recycling'], a: 0, w: 'An example of people affected by the loss of water.' },
+      { k: 'summary', q: 'Complete: Proposed solutions include new extraction technologies and battery ______.', o: ['recycling', 'evaporation', 'exports', 'pricing'], a: 0, w: 'Paragraph 4.' }] },
   { id: 'R4', t: 'Online Learning in Higher Education', topic: 'online',
     p: [
       'Since 2020, universities around the world have expanded their online courses. Many administrators now believe that online learning should become a permanent part of higher education.',
@@ -69,14 +69,14 @@ window.EREAD = [
       'In addition, online platforms produce detailed data on how students learn. Instructors can see which videos are watched, where students stop, and which quiz questions cause difficulty, and can adapt their teaching accordingly.',
       'For these reasons, supporters argue that online learning is not simply an emergency solution, but a more efficient and inclusive model for the future of universities.'],
     q: [
-      { k: 'main', q: 'What is the author\'s position on online learning?', o: ['It should become a permanent, efficient model', 'It was only useful during the pandemic', 'It is too expensive for universities', 'It should replace all exams'], a: 0, w: 'Conclusion : « not simply an emergency solution, but a more efficient and inclusive model ».' },
-      { k: 'detail', q: 'How do recorded lectures help second-language students?', o: ['They can replay difficult explanations', 'They receive translations', 'They take fewer exams', 'They pay lower fees'], a: 0, w: 'Paragraphe 2.' },
-      { k: 'tfng', q: 'Online courses have already made universities cheaper for all students.', o: ['True', 'False', 'Not Given'], a: 1, w: '« In theory… could make » : ce n\'est pas un fait établi.' },
-      { k: 'tfng', q: 'Instructors can see where students stop watching videos.', o: ['True', 'False', 'Not Given'], a: 0, w: 'Paragraphe 4.' },
-      { k: 'vocab', q: '"accordingly" in paragraph 4 means:', o: ['in a way that matches what they observe', 'immediately', 'without data', 'for this reason only'], a: 0, w: 'accordingly = en conséquence, de façon adaptée.' },
-      { k: 'infer', q: 'Which word shows that the cost argument is not yet proven?', o: ['In theory', 'obvious', 'detailed', 'permanent'], a: 0, w: '« In theory » = prudence de l\'auteur (hedging).' },
-      { k: 'purpose', q: 'Paragraph 4 mainly serves to:', o: ['present an additional advantage based on data', 'criticise instructors', 'describe a limitation', 'summarise the passage'], a: 0, w: '« In addition » : avantage supplémentaire.' },
-      { k: 'summary', q: 'Complete: Supporters see online learning as flexible, cheaper and more ______.', o: ['inclusive', 'traditional', 'difficult', 'expensive'], a: 0, w: 'Dernière phrase : « efficient and inclusive ».' }] }
+      { k: 'main', q: 'What is the author\'s position on online learning?', o: ['It should become a permanent, efficient model', 'It was only useful during the pandemic', 'It is too expensive for universities', 'It should replace all exams'], a: 0, w: 'Conclusion: "not simply an emergency solution, but a more efficient and inclusive model".' },
+      { k: 'detail', q: 'How do recorded lectures help second-language students?', o: ['They can replay difficult explanations', 'They receive translations', 'They take fewer exams', 'They pay lower fees'], a: 0, w: 'Paragraph 2.' },
+      { k: 'tfng', q: 'Online courses have already made universities cheaper for all students.', o: ['True', 'False', 'Not Given'], a: 1, w: '"In theory… could make": it is not an established fact.' },
+      { k: 'tfng', q: 'Instructors can see where students stop watching videos.', o: ['True', 'False', 'Not Given'], a: 0, w: 'Paragraph 4.' },
+      { k: 'vocab', q: '"accordingly" in paragraph 4 means:', o: ['in a way that matches what they observe', 'immediately', 'without data', 'for this reason only'], a: 0, w: 'accordingly = in a way that fits what they observe.' },
+      { k: 'infer', q: 'Which word shows that the cost argument is not yet proven?', o: ['In theory', 'obvious', 'detailed', 'permanent'], a: 0, w: '"In theory" = the author is being cautious (hedging).' },
+      { k: 'purpose', q: 'Paragraph 4 mainly serves to:', o: ['present an additional advantage based on data', 'criticise instructors', 'describe a limitation', 'summarise the passage'], a: 0, w: '"In addition": an extra advantage.' },
+      { k: 'summary', q: 'Complete: Supporters see online learning as flexible, cheaper and more ______.', o: ['inclusive', 'traditional', 'difficult', 'expensive'], a: 0, w: 'Last sentence: "efficient and inclusive".' }] }
 ];
 
 /* ---------- ÉCOUTE : cours magistraux (TTS) + questions. Chacun répond au texte jumeau. ---------- */
@@ -138,8 +138,8 @@ In conclusion, making companies responsible for recycling is a fair and effectiv
 
 /* Rubrique d'évaluation (type ELIP : grille analytique en %) */
 window.ERUBRIC = {
-  writing: [['Contenu et argumentation', 30, 'Thèse claire, arguments développés avec exemples/preuves, contre-argument réfuté'], ['Organisation', 20, 'Introduction avec thèse, paragraphes avec phrase-clé, transitions, conclusion'], ['Exactitude de la langue', 25, 'Grammaire, accords, ponctuation, majuscules, phrases complètes'], ['Vocabulaire académique', 15, 'Mots précis, registre formel, collocations, pas de répétition'], ['Sources et APA', 10, 'Idées des sources paraphrasées et citées (Auteur, année)']],
-  speaking: [['Contenu et pertinence', 30, 'Répond à la question, idées développées, exemples'], ['Interaction (« building on »)', 20, 'Reprend l\'idée de l\'autre, accepte, nuance ou contredit poliment'], ['Fluidité et organisation', 20, 'Débit régulier, peu d\'hésitations, connecteurs'], ['Exactitude de la langue', 20, 'Grammaire, temps, accords'], ['Prononciation', 10, 'Compréhensible, accent de mot, fins de mots']]
+  writing: [['Content and argument', 30, 'Clear thesis, developed arguments with examples/evidence, counter-argument rebutted'], ['Organisation', 20, 'Introduction with thesis, paragraphs with topic sentences, transitions, conclusion'], ['Language accuracy', 25, 'Grammar, agreement, punctuation, capital letters, complete sentences'], ['Academic vocabulary', 15, 'Precise words, formal register, collocations, no repetition'], ['Sources and APA', 10, 'Source ideas paraphrased and cited (Author, year)']],
+  speaking: [['Content and relevance', 30, 'Answers the question, developed ideas, examples'], ['Interaction (building on)', 20, 'Picks up the other person\'s idea, agrees, qualifies or politely disagrees'], ['Fluency and organisation', 20, 'Steady pace, few hesitations, linking words'], ['Language accuracy', 20, 'Grammar, tenses, agreement'], ['Pronunciation', 10, 'Clear, word stress, word endings']]
 };
 
 /* ---------- ORAL ---------- */
@@ -166,44 +166,44 @@ window.BUILDON = ['Building on what you said, …', 'I see your point, but …',
 /* ---------- COMPÉTENCES ACADÉMIQUES ---------- */
 window.ESKILL = {
   apa: [
-    { q: 'Which in-text citation follows APA 7 for one author?', o: ['(Smith, 2021)', '(Smith 2021, p.)', '[Smith, 2021]', '(2021, Smith)'], a: 0, w: 'APA : (Nom, année) avec une virgule.' },
-    { q: 'A source with three or more authors (Lee, Kim and Park, 2020) is cited in the text as:', o: ['(Lee et al., 2020)', '(Lee, Kim, & Park, 2020)', '(Lee and others, 2020)', '(Lee, 2020)'], a: 0, w: 'APA 7 : 3 auteurs ou plus → premier auteur + et al. dès la 1re citation.' },
-    { q: 'For a direct quotation, APA requires:', o: ['author, year and page number', 'only the author', 'only the year', 'the title of the book'], a: 0, w: 'Citation directe : (Smith, 2021, p. 14).' },
-    { q: 'How is the reference list ordered?', o: ['Alphabetically by the first author\'s surname', 'By date', 'In the order the sources appear', 'By importance'], a: 0, w: 'Liste des références : ordre alphabétique.' },
-    { q: 'Which is a correct narrative citation?', o: ['Smith (2021) argues that…', 'Smith argues (2021, Smith) that…', '(Smith) 2021 argues that…', 'Smith, 2021, argues that…'], a: 0, w: 'Citation narrative : Nom (année) + verbe.' },
-    { q: 'Two authors in a parenthetical citation:', o: ['(Brown & Davis, 2019)', '(Brown and Davis 2019)', '(Brown, Davis, 2019)', '(Brown et al., 2019)'], a: 0, w: 'Parenthèse : & entre deux auteurs ; dans la phrase : « and ».' },
-    { q: 'In a reference list entry, the journal title and volume are:', o: ['in italics', 'in bold', 'in quotation marks', 'underlined'], a: 0, w: 'Titre de revue et volume en italique.' },
-    { q: 'Which reporting verb is most appropriate for a cautious claim?', o: ['suggests', 'proves', 'shows clearly', 'confirms absolutely'], a: 0, w: 'suggests = prudent ; proves = trop fort pour la plupart des études.' }],
+    { q: 'Which in-text citation follows APA 7 for one author?', o: ['(Smith, 2021)', '(Smith 2021, p.)', '[Smith, 2021]', '(2021, Smith)'], a: 0, w: 'APA: (Surname, year) with a comma.' },
+    { q: 'A source with three or more authors (Lee, Kim and Park, 2020) is cited in the text as:', o: ['(Lee et al., 2020)', '(Lee, Kim, & Park, 2020)', '(Lee and others, 2020)', '(Lee, 2020)'], a: 0, w: 'APA 7: three or more authors → first author + et al. from the first citation.' },
+    { q: 'For a direct quotation, APA requires:', o: ['author, year and page number', 'only the author', 'only the year', 'the title of the book'], a: 0, w: 'Direct quotation: (Smith, 2021, p. 14).' },
+    { q: 'How is the reference list ordered?', o: ['Alphabetically by the first author\'s surname', 'By date', 'In the order the sources appear', 'By importance'], a: 0, w: 'Reference list: alphabetical order.' },
+    { q: 'Which is a correct narrative citation?', o: ['Smith (2021) argues that…', 'Smith argues (2021, Smith) that…', '(Smith) 2021 argues that…', 'Smith, 2021, argues that…'], a: 0, w: 'Narrative citation: Surname (year) + verb.' },
+    { q: 'Two authors in a parenthetical citation:', o: ['(Brown & Davis, 2019)', '(Brown and Davis 2019)', '(Brown, Davis, 2019)', '(Brown et al., 2019)'], a: 0, w: 'In brackets: & between two authors; in the sentence: "and".' },
+    { q: 'In a reference list entry, the journal title and volume are:', o: ['in italics', 'in bold', 'in quotation marks', 'underlined'], a: 0, w: 'Journal title and volume in italics.' },
+    { q: 'Which reporting verb is most appropriate for a cautious claim?', o: ['suggests', 'proves', 'shows clearly', 'confirms absolutely'], a: 0, w: 'suggests = cautious; proves = too strong for most studies.' }],
   paraphrase: [
-    { src: 'Road traffic is one of the largest sources of nitrogen dioxide in cities.', o: ['Cars and trucks are a major cause of nitrogen dioxide pollution in urban areas.', 'Road traffic is one of the biggest sources of nitrogen dioxide in cities.', 'Nitrogen dioxide is in cities.', 'Cities have many roads and much traffic.'], a: 0, w: 'B garde la structure et presque tous les mots = plagiat. C et D perdent le sens.' },
-    { src: 'Employees said they felt less stressed and took fewer sick days.', o: ['According to staff, stress levels fell and absences due to illness decreased.', 'Employees said they felt less stressed and took less sick days.', 'Employees were sick.', 'Stress is bad for employees.'], a: 0, w: 'Bonne paraphrase : autres mots + autre structure + même sens.' },
-    { src: 'These technologies are still expensive and have not yet been used on a large scale.', o: ['Such methods remain costly and have only been tested in limited settings.', 'These technologies are still costly and have not been used on a large scale yet.', 'The technologies are cheap and common.', 'Large technologies are expensive.'], a: 0, w: 'B ne change que deux mots : trop proche de l\'original.' },
-    { src: 'Recorded lectures can be replayed, which helps students who study in a second language.', o: ['Because recordings can be watched again, they are particularly useful for non-native speakers.', 'Recorded lectures can be played again, which helps students who study in a second language.', 'Students study in a second language.', 'Lectures are recorded.'], a: 0, w: 'A change la structure (because…) et le vocabulaire.' }],
+    { src: 'Road traffic is one of the largest sources of nitrogen dioxide in cities.', o: ['Cars and trucks are a major cause of nitrogen dioxide pollution in urban areas.', 'Road traffic is one of the biggest sources of nitrogen dioxide in cities.', 'Nitrogen dioxide is in cities.', 'Cities have many roads and much traffic.'], a: 0, w: 'The near-copy keeps the structure and almost all the words = plagiarism. The short options lose the meaning.' },
+    { src: 'Employees said they felt less stressed and took fewer sick days.', o: ['According to staff, stress levels fell and absences due to illness decreased.', 'Employees said they felt less stressed and took less sick days.', 'Employees were sick.', 'Stress is bad for employees.'], a: 0, w: 'Good paraphrase: different words + different structure + same meaning.' },
+    { src: 'These technologies are still expensive and have not yet been used on a large scale.', o: ['Such methods remain costly and have only been tested in limited settings.', 'These technologies are still costly and have not been used on a large scale yet.', 'The technologies are cheap and common.', 'Large technologies are expensive.'], a: 0, w: 'The near-copy only changes two words: too close to the original.' },
+    { src: 'Recorded lectures can be replayed, which helps students who study in a second language.', o: ['Because recordings can be watched again, they are particularly useful for non-native speakers.', 'Recorded lectures can be played again, which helps students who study in a second language.', 'Students study in a second language.', 'Lectures are recorded.'], a: 0, w: 'The best answer changes the structure (because…) and the vocabulary.' }],
   register: [
-    { q: 'Choose the most academic option: "The results ___ that the policy works."', o: ['indicate', 'kind of show', 'say', 'tell us'], a: 0, w: 'indicate = registre académique.' },
-    { q: 'Replace "a lot of": "___ students work part-time."', o: ['A considerable number of', 'Loads of', 'Tons of', 'Lots and lots of'], a: 0, w: 'Évite « a lot of » à l\'écrit académique.' },
+    { q: 'Choose the most academic option: "The results ___ that the policy works."', o: ['indicate', 'kind of show', 'say', 'tell us'], a: 0, w: 'indicate = academic register.' },
+    { q: 'Replace "a lot of": "___ students work part-time."', o: ['A considerable number of', 'Loads of', 'Tons of', 'Lots and lots of'], a: 0, w: 'Avoid "a lot of" in academic writing.' },
     { q: 'Formal equivalent of "get": "Students must ___ a visa."', o: ['obtain', 'get hold of', 'grab', 'pick up'], a: 0, w: 'get → obtain / receive / acquire.' },
-    { q: 'Which sentence avoids contractions?', o: ['It is not clear whether the policy works.', 'It\'s not clear whether the policy works.', 'It isn\'t clear if it works.', 'Dunno if it works.'], a: 0, w: 'Pas de contractions à l\'écrit académique.' },
-    { q: 'Formal equivalent of "think about": "We must ___ the long-term effects."', o: ['consider', 'think about', 'look at', 'check out'], a: 0, w: 'Verbes phrasaux → verbes d\'origine latine : consider, examine, investigate.' },
-    { q: 'Which is the best academic hedge?', o: ['This may suggest that…', 'This 100% proves that…', 'Everybody knows that…', 'It is obvious that…'], a: 0, w: 'Hedging : may, might, appears to, tends to, suggests.' },
+    { q: 'Which sentence avoids contractions?', o: ['It is not clear whether the policy works.', 'It\'s not clear whether the policy works.', 'It isn\'t clear if it works.', 'Dunno if it works.'], a: 0, w: 'No contractions in academic writing.' },
+    { q: 'Formal equivalent of "think about": "We must ___ the long-term effects."', o: ['consider', 'think about', 'look at', 'check out'], a: 0, w: 'Phrasal verbs → Latin-based verbs: consider, examine, investigate.' },
+    { q: 'Which is the best academic hedge?', o: ['This may suggest that…', 'This 100% proves that…', 'Everybody knows that…', 'It is obvious that…'], a: 0, w: 'Hedging: may, might, appears to, tends to, suggests.' },
     { q: 'Replace "big": "There was a ___ increase in sales."', o: ['substantial', 'huge big', 'super', 'massive massive'], a: 0, w: 'big → significant / substantial / considerable.' },
-    { q: 'Avoid "you" in academic writing: "___ can see that prices rose."', o: ['It can be seen', 'You', 'Ya', 'We all'], a: 0, w: 'Impersonnel : It can be seen / The data show.' },
+    { q: 'Avoid "you" in academic writing: "___ can see that prices rose."', o: ['It can be seen', 'You', 'Ya', 'We all'], a: 0, w: 'Impersonal: It can be seen / The data show.' },
     { q: 'Which conclusion opener is academic?', o: ['In conclusion,', 'So yeah,', 'To wrap it up guys,', 'Anyway,'], a: 0, w: 'In conclusion / Overall / To sum up.' },
     { q: 'Formal equivalent of "find out": "Researchers wanted to ___ the cause."', o: ['determine', 'find out', 'figure out', 'dig up'], a: 0, w: 'find out → determine / establish / identify.' }]
 };
 
 /* ---------- PROGRAMME : 1er déc. 2026 → 22 févr. 2027 (12 semaines) ---------- */
 window.EPROGRAM = [
-  { w: 1, f: 'Placement et fondations', d: 'Test de placement, tes fautes habituelles, paragraphes avec phrase-clé.' },
-  { w: 2, f: 'Exactitude', d: 'Accords, pluriels, majuscules, phrases complètes (comma splices). Paraphrase de base.' },
-  { w: 3, f: 'Lecture analytique', d: 'Idée principale, inférence, Vrai/Faux/Non mentionné, intention de l\'auteur.' },
-  { w: 4, f: 'APA et sources', d: 'Citations (Auteur, année), liste de références, paraphrase sans plagiat.' },
-  { w: 5, f: 'Argumenter', d: 'Thèse, arguments, contre-argument + réfutation. Essai argumentatif complet.' },
-  { w: 6, f: 'Écoute critique', d: 'Cours magistraux, prise de notes, attitude du conférencier.' },
-  { w: 7, f: 'Essai intégré', d: 'Texte + cours : comparer deux points de vue avec citations (CAEL / TOEFL).' },
-  { w: 8, f: 'Discussion académique', d: 'Reprendre l\'idée de l\'autre (building on), nuancer, contredire poliment.' },
-  { w: 9, f: 'Présentations', d: 'Structure, signposting, 3–5 minutes, questions du public.' },
-  { w: 10, f: 'Essai de recherche', d: 'Plan, thèse, 3 sources, 1 000 mots en étapes.' },
-  { w: 11, f: 'Examens blancs', d: 'Un examen blanc complet + correction de tes erreurs les plus fréquentes.' },
-  { w: 12, f: 'Dernière ligne droite', d: 'Révision ciblée, examen blanc, préparation au voyage et aux cours.' }
+  { w: 1, f: 'Placement and foundations', d: 'Placement test, your usual mistakes, paragraphs with topic sentences.' },
+  { w: 2, f: 'Accuracy', d: 'Agreement, plurals, capital letters, complete sentences (comma splices). Basic paraphrasing.' },
+  { w: 3, f: 'Analytical reading', d: 'Main idea, inference, True/False/Not Given, author\'s purpose.' },
+  { w: 4, f: 'APA and sources', d: 'Citations (Author, year), reference list, paraphrasing without plagiarism.' },
+  { w: 5, f: 'Building an argument', d: 'Thesis, arguments, counter-argument + rebuttal. A full argumentative essay.' },
+  { w: 6, f: 'Critical listening', d: 'Lectures, note-taking, the lecturer\'s attitude.' },
+  { w: 7, f: 'Integrated essay', d: 'Reading + lecture: compare two points of view with citations (CAEL / TOEFL).' },
+  { w: 8, f: 'Academic discussion', d: 'Build on others\' ideas, qualify, disagree politely.' },
+  { w: 9, f: 'Presentations', d: 'Structure, signposting, 3–5 minutes, audience questions.' },
+  { w: 10, f: 'Research essay', d: 'Outline, thesis, 3 sources, 1,000 words in stages.' },
+  { w: 11, f: 'Mock exams', d: 'A full mock exam + correcting your most frequent mistakes.' },
+  { w: 12, f: 'Final stretch', d: 'Targeted review, mock exam, getting ready for travel and classes.' }
 ];

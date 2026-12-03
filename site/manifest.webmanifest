@@ -1,8 +1,8 @@
 {
   "name": "ELIP 3 Prep · Obed",
   "short_name": "ELIP 3",
-  "description": "Préparation à ELIP 3, University of Windsor (objectif 85 %)",
-  "lang": "fr",
+  "description": "ELIP 3 preparation, University of Windsor (target 85%)",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

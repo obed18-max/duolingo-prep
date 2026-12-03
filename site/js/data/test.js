@@ -17,9 +17,9 @@ window.DET = {
   ],
   cefr: [['C2', '155–160'], ['C1', '130–150'], ['B2', '100–125'], ['B1', '60–95'], ['A1–A2', '10–55']],
   tips: {
-    fib: ['Utilise le reste de la phrase : synonymes, contraires, expressions courantes.', 'Ta règle perso : <b>relis la phrase entière</b> avec ton mot avant de passer. Le mot doit avoir du sens, pas seulement les bonnes lettres.', 'Pense collocation : <i>solve</i> a problem, <i>face</i> a challenge, <i>take</i> place.', 'Après une préposition (at, of, by…), le verbe prend -ing.'],
-    rac: ['Lis tout le paragraphe d\'abord.', 'Commence par les mots les plus faciles.', 'Appuie-toi sur le sens et la grammaire : singulier/pluriel, temps du verbe, nom ou adjectif ?', 'À la fin : relis chaque phrase complète. Un mot qui « colle » aux lettres mais pas au sens = point perdu.'],
-    rs: ['Coche « oui » si tu connais ou as déjà vu le mot ; le prononcer dans ta tête aide.', 'Si le mot ressemble à un mot français qui existe (peninsula, reservoir), il est presque toujours vrai.', 'Méfie-toi des terminaisons bizarres collées à une vraie racine (environmential, reservance).', 'Ne sur-étudie pas cette tâche : le vocabulaire utile sert aussi à l\'écrit et à l\'oral.']
+    fib: ['Use the rest of the sentence: synonyms, opposites, common expressions.', 'Your personal rule: <b>reread the whole sentence</b> with your word before moving on. The word must make sense, not just have the right letters.', 'Think in collocations: <i>solve</i> a problem, <i>face</i> a challenge, <i>take</i> place.', 'After a preposition (at, of, by…), the verb takes -ing.'],
+    rac: ['Read the whole paragraph first.', 'Start with the easiest words.', 'Use meaning and grammar: singular or plural, verb tense, noun or adjective?', 'At the end: reread each complete sentence. A word that fits the letters but not the meaning = a lost point.'],
+    rs: ['Answer "yes" if you know or have seen the word; saying it in your head helps.', 'If the word looks like a French word that exists (peninsula, reservoir), it is almost always real.', 'Watch out for a real root with a strange ending (environmential, reservance).', 'Do not over-study word lists: useful vocabulary also helps your writing and speaking.']
   },
   traps: [
     ['Oublier « Record Now » à l\'Interactive Speaking', 'Le chrono de 35 s part seul, l\'enregistrement non. Sans clic = 0.'],

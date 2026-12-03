@@ -9,20 +9,20 @@
     return new Promise(res => {
       body.innerHTML = `<div class="instr">${esc(o.instr)}</div>${o.promptHtml}
         <textarea id="wTx" autocapitalize="sentences" spellcheck="false" autocorrect="off" style="min-height:${o.tall ? 220 : 130}px;margin-top:10px" placeholder="Write here…"></textarea>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="wc" id="wWc">0 / ${o.target} mots</span><span class="muted" id="wPace"></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="wc" id="wWc">0 / ${o.target} words</span><span class="muted" id="wPace"></span></div>
         <div class="bar"><i id="wBar" style="width:0"></i></div>
-        ${o.starters ? `<details><summary>🧱 Amorces (touche pour insérer)</summary>${STARTERS.map(s => s[1].map(x => `<button class="chip" data-st="${esc(x)}">${esc(x)}</button>`).join('')).join('')}</details>` : ''}`;
-      foot.innerHTML = `<button class="btn" id="wDone">Terminer</button>`;
+        ${o.starters ? `<details><summary>🧱 Sentence starters (tap to insert)</summary>${STARTERS.map(s => s[1].map(x => `<button class="chip" data-st="${esc(x)}">${esc(x)}</button>`).join('')).join('')}</details>` : ''}`;
+      foot.innerHTML = `<button class="btn" id="wDone">Finish</button>`;
       const tx = A.$('#wTx'), t0 = Date.now();
       let finished = false;
       const upd = () => {
         const n = P().words(tx.value), el = (Date.now() - t0) / 1000;
-        A.$('#wWc').textContent = n + ' / ' + o.target + ' mots';
+        A.$('#wWc').textContent = n + ' / ' + o.target + ' words';
         A.$('#wBar').style.width = Math.min(100, n / o.target * 100) + '%';
         A.$('#wBar').style.background = n >= o.target ? 'var(--green)' : 'var(--accent)';
         // rythme attendu : objectif réparti sur 85 % du temps (garder ~10 s/min pour relire)
         const expected = Math.round(o.target * Math.min(1, el / (o.sec * .85)));
-        A.$('#wPace').textContent = el > 10 ? (n >= expected ? '✓ dans le rythme' : '⏩ accélère (' + expected + ' attendus)') : '';
+        A.$('#wPace').textContent = el > 10 ? (n >= expected ? '✓ on pace' : '⏩ speed up (' + expected + ' expected)') : '';
       };
       tx.addEventListener('input', upd);
       const pi = setInterval(() => { if (!document.body.contains(tx)) clearInterval(pi); else upd(); }, 3000);
@@ -36,8 +36,8 @@
   // Préparation (30 s) avec bouton « Commencer »
   function prepScreen(body, foot, html, sec) {
     return new Promise(res => {
-      body.innerHTML = `<div class="instr">Préparation</div>${html}<div class="card muted">💡 Planifie : 1 position claire, 2 idées, 1 exemple personnel. Pas de phrase d'annonce.</div>`;
-      foot.innerHTML = '<button class="btn" id="pGo">Commencer à écrire</button>';
+      body.innerHTML = `<div class="instr">Preparation</div>${html}<div class="card muted">💡 Plan: 1 clear position, 2 ideas, 1 personal example. No announcement sentence.</div>`;
+      foot.innerHTML = '<button class="btn" id="pGo">Start writing</button>';
       let done = false; const go = () => { if (done) return; done = true; A.runner.stopTimer(); res(); };
       A.$('#pGo').onclick = go; A.runner.timer(sec, go);
     });
@@ -48,9 +48,9 @@
       A.runner.timer(null);
       const wpm = o.sec ? Math.round(P().words(o.text) / o.sec * 60) : 0;
       const r = P().report(o.text || '', o.target, { wpm, src: 'ecrit' });
-      body.innerHTML = `<div class="instr">Correction</div><div class="card"><p class="muted">${o.q ? esc(o.q) : ''}</p><p>${esc(o.text) || '<i>(vide)</i>'}</p></div>${r.html}<div id="wAi"></div>
-        <details ${A.ai && A.ai.sample ? '' : 'open'}><summary>📗 Réponse modèle (C1, ≈ ${P().words(o.model)} mots)</summary><p>${esc(o.model)}</p></details>`;
-      foot.innerHTML = '<button class="btn" id="rNext">Continuer</button>';
+      body.innerHTML = `<div class="instr">Feedback</div><div class="card"><p class="muted">${o.q ? esc(o.q) : ''}</p><p>${esc(o.text) || '<i>(empty)</i>'}</p></div>${r.html}<div id="wAi"></div>
+        <details ${A.ai && A.ai.sample ? '' : 'open'}><summary>📗 Model answer (C1, ≈ ${P().words(o.model)} words)</summary><p>${esc(o.model)}</p></details>`;
+      foot.innerHTML = '<button class="btn" id="rNext">Continue</button>';
       A.addPoints(Math.min(30, Math.round(r.n / 5)));
       A.record('writing', Math.min(r.n, o.target), o.target);
       let improved = null;
@@ -58,11 +58,11 @@
       A.$('#rNext').onclick = () => {
         // Réécrire avant de continuer (version améliorée ou modèle)
         const ref = improved || o.model;
-        body.innerHTML = `<div class="instr">Réécris en mieux</div><div class="card"><p class="muted">${improved ? 'Version améliorée par Claude' : 'Réponse modèle'}</p><p>${esc(ref)}</p></div>
-          <p>Réécris <b>tes 2 premières phrases</b> en t'inspirant de cette version (garde tes idées).</p><textarea id="rw" spellcheck="false" autocorrect="off"></textarea>`;
-        foot.innerHTML = '<div class="btns"><button class="btn sec" id="rwSkip">Passer</button><button class="btn" id="rwOk">Valider</button></div>';
+        body.innerHTML = `<div class="instr">Rewrite it better</div><div class="card"><p class="muted">${improved ? 'Version improved by Claude' : 'Model answer'}</p><p>${esc(ref)}</p></div>
+          <p>Rewrite <b>your first 2 sentences</b> using this version as a guide (keep your ideas).</p><textarea id="rw" spellcheck="false" autocorrect="off"></textarea>`;
+        foot.innerHTML = '<div class="btns"><button class="btn sec" id="rwSkip">Skip</button><button class="btn" id="rwOk">Check</button></div>';
         A.$('#rwSkip').onclick = () => res();
-        A.$('#rwOk').onclick = () => { const v = A.$('#rw').value; const iss = P().check(v); A.addPoints(10); if (iss.length) { A.toast(iss.length + ' faute(s) habituelle(s) encore là : ' + iss[0].wrong); } else A.toast('✓ Propre !'); res(); };
+        A.$('#rwOk').onclick = () => { const v = A.$('#rw').value; const iss = P().check(v); A.addPoints(10); if (iss.length) { A.toast(iss.length + ' usual mistake(s) still there: ' + iss[0].wrong); } else A.toast('✓ Clean!'); res(); };
       };
     });
   }
@@ -88,8 +88,8 @@
       b => prepScreen(b, A.$('#rFoot'), `<div class="card"><b>${esc(it.q)}</b></div>`, 30),
       async (b, f) => { const r = await writeScreen(b, f, { instr: 'Respond to the question in at least 50 words.', promptHtml: `<div class="card"><b>${esc(it.q)}</b></div>`, sec: 300, target: 130, tall: true, starters: true }); it._r1 = r; },
       async (b, f) => { const r = await writeScreen(b, f, { instr: 'Respond to the follow-up question.', promptHtml: `<div class="card"><b>${esc(it.f)}</b></div>`, sec: 180, target: 75, starters: true }); it._r2 = r; },
-      (b, f) => reviewScreen(b, f, Object.assign({}, it._r1, { target: 130, model: it.model, q: it.q, task: 'Interactive Writing, partie 1 (5 min)' })),
-      (b, f) => reviewScreen(b, f, Object.assign({}, it._r2, { target: 75, model: '(Pas de modèle pour la question de suivi : applique la même structure — position, raison, exemple.)', q: it.f, task: 'Interactive Writing, suivi (3 min)' }))
+      (b, f) => reviewScreen(b, f, Object.assign({}, it._r1, { target: 130, model: it.model, q: it.q, task: 'Interactive Writing, part 1 (5 min)' })),
+      (b, f) => reviewScreen(b, f, Object.assign({}, it._r2, { target: 75, model: '(No model for the follow-up question: use the same structure — position, reason, example.)', q: it.f, task: 'Interactive Writing, follow-up (3 min)' }))
     ], opts);
   }
   function sample(opts = {}) {
@@ -109,15 +109,15 @@
     A.runner.open({
       dirty: () => i > 0 && i < items.length,
       render(body, foot) {
-        if (i >= items.length) { body.innerHTML = `<div style="text-align:center;margin-top:30px">${A.mascot(true)}<h2>${ok}/${items.length}</h2><p>Utilise-les dans ton prochain Writing Sample.</p></div>`; foot.innerHTML = '<button class="btn" id="x">Terminer</button>'; A.$('#x').onclick = () => { A.runner.close(true); if (opts.onDone) opts.onDone(); }; return; }
+        if (i >= items.length) { body.innerHTML = `<div style="text-align:center;margin-top:30px">${A.mascot(true)}<h2>${ok}/${items.length}</h2><p>Use them in your next essay.</p></div>`; foot.innerHTML = '<button class="btn" id="x">Terminer</button>'; A.$('#x').onclick = () => { A.runner.close(true); if (opts.onDone) opts.onDone(); }; return; }
         const it = items[i], ws = it.s.split(' '), k = ws.reduce((b, w, j) => w.replace(/\W/g, '').length > ws[b].replace(/\W/g, '').length ? j : b, 0);
         const ans = ws[k].replace(/[^A-Za-z]/g, '');
         A.runner.progress(i / items.length);
-        body.innerHTML = `<div class="instr">Complète l'amorce</div><p class="muted">${esc(it.cat)}</p><div class="passage" style="font-size:1.2em">${ws.map((w, j) => j === k ? `<span class="gap">${A.modules.ctest.gapInput(ans.length, 0)}</span>${esc(w.replace(/[A-Za-z]/g, ''))}` : esc(w)).join(' ')} …</div><div id="stFb"></div>`;
-        foot.innerHTML = '<button class="btn" id="stGo">Valider</button>';
+        body.innerHTML = `<div class="instr">Complete the sentence starter</div><p class="muted">${esc(it.cat)}</p><div class="passage" style="font-size:1.2em">${ws.map((w, j) => j === k ? `<span class="gap">${A.modules.ctest.gapInput(ans.length, 0)}</span>${esc(w.replace(/[A-Za-z]/g, ''))}` : esc(w)).join(' ')} …</div><div id="stFb"></div>`;
+        foot.innerHTML = '<button class="btn" id="stGo">Check</button>';
         const ins = A.modules.ctest.wireInputs(body, () => go()); setTimeout(() => ins[0].focus(), 200);
         let done = false;
-        const go = () => { if (done) { i++; return this.render(body, foot); } done = true; const r = ins[0].value.toLowerCase() === ans.toLowerCase(); if (r) { ok++; A.addPoints(5); } A.beep(r); A.srs.grade('st:' + it.s, r); A.$('#stFb').innerHTML = `<div class="fb ${r ? 'ok' : 'ko'}"><b>${esc(it.s)}</b></div>`; A.$('#stGo').textContent = 'Continuer'; };
+        const go = () => { if (done) { i++; return this.render(body, foot); } done = true; const r = ins[0].value.toLowerCase() === ans.toLowerCase(); if (r) { ok++; A.addPoints(5); } A.beep(r); A.srs.grade('st:' + it.s, r); A.$('#stFb').innerHTML = `<div class="fb ${r ? 'ok' : 'ko'}"><b>${esc(it.s)}</b></div>`; A.$('#stGo').textContent = 'Continue'; };
         A.$('#stGo').onclick = go;
       }
     });
@@ -129,14 +129,14 @@
     A.runner.open({
       dirty: () => false,
       async render(body, foot) {
-        body.innerHTML = `<div class="instr">Vitesse de frappe · 1 minute</div><div class="card">${esc(TYPE_TXT)}</div><textarea id="tyTx" spellcheck="false" autocorrect="off" autocapitalize="sentences" placeholder="Recopie le texte ici…"></textarea>`;
-        foot.innerHTML = '<button class="btn sec" id="tyStop">Arrêter</button>';
+        body.innerHTML = `<div class="instr">Typing speed · 1 minute</div><div class="card">${esc(TYPE_TXT)}</div><textarea id="tyTx" spellcheck="false" autocorrect="off" autocapitalize="sentences" placeholder="Copy the text here…"></textarea>`;
+        foot.innerHTML = '<button class="btn sec" id="tyStop">Stop</button>';
         const tx = A.$('#tyTx'); let started = false, done = false;
         const end = () => {
           if (done) return; done = true; A.runner.stopTimer(); tx.disabled = true;
           const n = P().words(tx.value), hist = A.S.typing || (A.S.typing = []); hist.push({ d: A.today(), wpm: n }); A.save();
-          body.insertAdjacentHTML('beforeend', `<div class="fb ok"><h3>${n} mots/minute</h3><p>Au Writing Sample (5 min), ton plafond est donc ≈ ${n * 5 - 30} mots en gardant 1 minute pour réfléchir et relire. ${n < 35 ? 'Les amorces apprises par cœur t\'aident à gagner du temps.' : ''}</p>${hist.length > 1 ? `<p class="muted">Historique : ${hist.slice(-6).map(h => h.wpm).join(' → ')}</p>` : ''}</div>`);
-          foot.innerHTML = '<button class="btn" id="tyEnd">Terminer</button>'; A.$('#tyEnd').onclick = () => { A.runner.close(true); if (opts.onDone) opts.onDone(); };
+          body.insertAdjacentHTML('beforeend', `<div class="fb ok"><h3>${n} words/minute</h3><p>In 5 minutes of writing, your limit is about ${n * 5 - 30} words if you keep 1 minute to think and proofread. ${n < 35 ? 'Sentence starters learned by heart help you save time.' : ''}</p>${hist.length > 1 ? `<p class="muted">History: ${hist.slice(-6).map(h => h.wpm).join(' → ')}</p>` : ''}</div>`);
+          foot.innerHTML = '<button class="btn" id="tyEnd">Finish</button>'; A.$('#tyEnd').onclick = () => { A.runner.close(true); if (opts.onDone) opts.onDone(); };
         };
         A.runner.timer(null);
         tx.addEventListener('input', () => { if (!started) { started = true; A.runner.timer(60, end); } });

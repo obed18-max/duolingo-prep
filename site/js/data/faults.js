@@ -2,8 +2,8 @@
    Exercice « trouve la faute » : bad = le mot fautif (null = phrase correcte), fix = la bonne forme. */
 window.FAULTS = [
   {
-    id: 'adj-s', cat: 'adj-s', icon: '🅰️', title: 'Les adjectifs ne prennent jamais de -s', seen: '4 fois dans tes copies',
-    rule: 'En anglais, l\'adjectif est <b>invariable</b> : il ne s\'accorde ni en genre ni en nombre. On dit <i>different subjects</i>, <i>male students</i>, <i>long buildings</i>. Attention à <i>its own</i> : <b>own</b> ne prend jamais de -s (<i>its own factories</i>).',
+    id: 'adj-s', cat: 'adj-s', icon: '🅰️', title: 'Adjectives never take -s', seen: '4 times in your writing',
+    rule: 'In English, adjectives <b>never change</b>: no gender, no plural. We say <i>different subjects</i>, <i>male students</i>, <i>long buildings</i>. Careful with <i>its own</i>: <b>own</b> never takes -s (<i>its own factories</i>).',
     ex: [['differents subjects', 'different subjects'], ['males students', 'male students'], ['longs buildings', 'long buildings'], ['its owns factories', 'its own factories']],
     items: [
       { s: 'We studied differents subjects in the first year.', bad: 'differents', fix: 'different' },
@@ -21,8 +21,8 @@ window.FAULTS = [
     ]
   },
   {
-    id: 'pluriel', cat: 'pluriel', icon: '➕', title: 'Le pluriel sur le nom', seen: 'plusieurs fois',
-    rule: 'Après un nombre (<i>two, three</i>) ou un mot pluriel (<i>many, several, places like</i>), le <b>nom</b> prend un -s : <i>two software engineers</i>, <i>two motorbikes</i>, <i>send messages</i>, <i>places like museums</i>. Ton réflexe : quand l\'adjectif ne bouge pas, c\'est le nom qui porte le pluriel.',
+    id: 'pluriel', cat: 'pluriel', icon: '➕', title: 'Plural goes on the noun', seen: 'several times',
+    rule: 'After a number (<i>two, three</i>) or a plural word (<i>many, several, places like</i>), the <b>noun</b> takes -s: <i>two software engineers</i>, <i>two motorbikes</i>, <i>send messages</i>, <i>places like museums</i>. Your rule: the adjective never changes, so the noun carries the plural.',
     ex: [['two software engineer', 'two software engineers'], ['two motobike', 'two motorbikes'], ['send message', 'send messages'], ['visiting place like museum', 'visiting places like museums']],
     items: [
       { s: 'There are two software engineer in my team.', bad: 'engineer', fix: 'engineers' },
@@ -40,8 +40,8 @@ window.FAULTS = [
     ]
   },
   {
-    id: 'majuscule', cat: 'majuscule', icon: '🔠', title: 'Majuscules : mois, villes, pays, nationalités, langues', seen: '3 fois',
-    rule: 'En anglais, prennent une <b>majuscule</b> : les mois (<i>July, September</i>), les jours (<i>Monday</i>), les villes et pays (<i>Windsor, Canada, Cyprus</i>), les nationalités et les langues (<i>French, English, Congolese</i>). Et toujours <b>I</b> (je).',
+    id: 'majuscule', cat: 'majuscule', icon: '🔠', title: 'Capitals: months, cities, countries, nationalities, languages', seen: '3 times',
+    rule: 'In English, these take a <b>capital letter</b>: months (<i>July, September</i>), days (<i>Monday</i>), cities and countries (<i>Windsor, Canada, Cyprus</i>), nationalities and languages (<i>French, English, Congolese</i>). And always <b>I</b>.',
     ex: [['in july', 'in July'], ['in windsor', 'in Windsor'], ['I speak french', 'I speak French'], ['from cyprus to canada', 'from Cyprus to Canada']],
     items: [
       { s: 'I will move to windsor next year.', bad: 'windsor', fix: 'Windsor' },
@@ -59,8 +59,8 @@ window.FAULTS = [
     ]
   },
   {
-    id: 'chance-change', cat: 'confusion', icon: '🔀', title: 'chance ≠ change', seen: '2 fois',
-    rule: '<b>chance</b> = occasion, possibilité (<i>a chance to study abroad</i>). <b>change</b> = changement / changer (<i>climate change</i>, <i>change my plans</i>). Relis : si tu peux dire « occasion », c\'est <i>chance</i> ; si tu peux dire « changement », c\'est <i>change</i>.',
+    id: 'chance-change', cat: 'confusion', icon: '🔀', title: 'chance ≠ change', seen: '2 times',
+    rule: '<b>chance</b> = opportunity, possibility (<i>a chance to study abroad</i>). <b>change</b> = a difference / to make different (<i>climate change</i>, <i>change my plans</i>). Check: if you can say "opportunity", it is <i>chance</i>; if you can say "difference", it is <i>change</i>.',
     ex: [['a big chance in my life', 'a big change in my life'], ['the change to study', 'the chance to study']],
     items: [
       { s: 'Moving to Canada will be a big chance in my life.', bad: 'chance', fix: 'change' },
@@ -74,8 +74,8 @@ window.FAULTS = [
     ]
   },
   {
-    id: 'raise-rise', cat: 'confusion', icon: '📈', title: 'raise ≠ rise', seen: '2 fois',
-    rule: '<b>raise</b> + complément = augmenter / lever quelque chose (<i>raise prices, raise awareness, raise your hand</i>). <b>rise</b> sans complément = monter tout seul (<i>prices rise, the sun rises</i>). Formes : raise/raised/raised ; rise/rose/risen. Comme le français : <i>augmenter les prix</i> (raise) / <i>les prix augmentent</i> (rise).',
+    id: 'raise-rise', cat: 'confusion', icon: '📈', title: 'raise ≠ rise', seen: '2 times',
+    rule: '<b>raise</b> + object = make something higher (<i>raise prices, raise awareness, raise your hand</i>). <b>rise</b> with no object = go up by itself (<i>prices rise, the sun rises</i>). Forms: raise/raised/raised; rise/rose/risen.',
     ex: [['prices raised', 'prices rose'], ['rise awareness', 'raise awareness']],
     items: [
       { s: 'The campaign aims to rise awareness about recycling.', bad: 'rise', fix: 'raise' },
@@ -89,8 +89,8 @@ window.FAULTS = [
     ]
   },
   {
-    id: 'that-is-why', cat: 'grammaire', icon: '📐', title: 'That is why (jamais « that why »)', seen: '1 fois',
-    rule: 'Pour dire « c\'est pourquoi », écris <b>That is why</b> (ou <i>That\'s why</i>, <i>This is why</i>). « That why » n\'a pas de verbe : c\'est une phrase incomplète. Variante C1 : <b>For this reason,</b> / <b>As a result,</b>',
+    id: 'that-is-why', cat: 'grammaire', icon: '📐', title: 'That is why (never "that why")', seen: '1 time',
+    rule: 'To say "that is the reason", write <b>That is why</b> (or <i>That\'s why</i>, <i>This is why</i>). "That why" has no verb: it is an incomplete sentence. Academic alternatives: <b>For this reason,</b> / <b>As a result,</b>',
     ex: [['That why I chose engineering.', 'That is why I chose engineering.']],
     items: [
       { s: 'I love solving problems. That why I chose engineering.', bad: 'why', fix: 'is why' },
@@ -101,8 +101,8 @@ window.FAULTS = [
     ]
   },
   {
-    id: 'calques', cat: 'calque', icon: '🇫🇷', title: 'Calques du français', seen: '11 mots relevés',
-    rule: 'Ces mots ressemblent au français mais n\'existent pas en anglais, ou pas avec ce sens. Apprends la bonne forme par cœur.',
+    id: 'calques', cat: 'calque', icon: '🇫🇷', title: 'French-style words', seen: '11 words found',
+    rule: 'These words look like French but do not exist in English, or do not have this meaning. Learn the correct form by heart.',
     ex: [['responsability', 'responsibility'], ['certitude', 'certainty'], ['planification', 'planning'], ['acceptation', 'acceptance'], ['relaxe', 'relaxed'], ['transfert', 'transfer'], ['visite (nom)', 'visit'], ['to vehicle the message', 'to convey the message'], ['in the past time', 'in the past'], ['Directly at the same time', 'At the same time'], ['as usually', 'as usual']],
     items: [
       { s: 'Managing a team is a big responsability.', bad: 'responsability', fix: 'responsibility' },
@@ -113,32 +113,32 @@ window.FAULTS = [
       { s: 'The transfert of technology helps developing countries.', bad: 'transfert', fix: 'transfer' },
       { s: 'Our visite to the factory was very interesting.', bad: 'visite', fix: 'visit' },
       { s: 'Art is a powerful way to vehicle a message.', bad: 'vehicle', fix: 'convey' },
-      { s: 'In the past time, people travelled on foot.', bad: 'time', fix: '(à supprimer)', ok: 'In the past, people travelled on foot.' },
+      { s: 'In the past time, people travelled on foot.', bad: 'time', fix: '(delete)', ok: 'In the past, people travelled on foot.' },
       { s: 'As usually, the bus was late.', bad: 'usually', fix: 'usual' },
       { s: 'In the past, cars were much less safe.', bad: null },
       { s: 'At the same time, the company reduced its costs.', bad: null }
     ]
   },
   {
-    id: 'remplissage', cat: 'remplissage', icon: '🫧', title: 'Pas de phrase d\'annonce', seen: '15 mots perdus sur 92',
-    rule: 'Au DET, le temps est court : <b>commence directement par ta réponse</b>. « In the following part we will see… » n\'apporte aucune idée et te coûte 15 mots. Première phrase = ta position ou ta réponse directe. Exemple : <i>In my view, studying abroad is the best investment a young engineer can make.</i>',
+    id: 'remplissage', cat: 'remplissage', icon: '🫧', title: 'No announcement sentence', seen: '15 words lost out of 92',
+    rule: 'In timed writing, time is short: <b>start directly with your answer</b>. "In the following part we will see…" adds no idea and costs you 15 words. First sentence = your position or direct answer. Example: <i>In my view, studying abroad is the best investment a young engineer can make.</i>',
     choice: true,
     items: [
-      { q: 'Question : « Do you prefer working alone or in a team? » Quelle est la meilleure 1re phrase ?', opts: ['In the following part, we will see the advantages and disadvantages of both.', 'I prefer working in a team, because complex projects need different skills.', 'This is a very interesting question that many people ask.'], a: 1, why: 'Elle répond directement et annonce déjà la raison. Les deux autres ne disent rien.' },
-      { q: 'Question : « Describe a place you enjoyed visiting. » Meilleure 1re phrase ?', opts: ['In this essay I am going to talk about a place.', 'There are many places in the world that people like.', 'One place I really enjoyed visiting is the car museum at Near East University in Cyprus.'], a: 2, why: 'Concrète et personnelle dès le premier mot : c\'est ta force, utilise-la tout de suite.' },
-      { q: 'Question : « Should university education be free? » Meilleure 1re phrase ?', opts: ['In my view, university education should be free, because talent should matter more than money.', 'Nowadays, education is a very important topic in our society.', 'Firstly, I will explain my opinion and secondly I will give examples.'], a: 0, why: 'Position claire + raison en une phrase. « Nowadays… very important topic » est une phrase vide.' },
-      { q: 'Question : « What technology has changed your life the most? » Meilleure 1re phrase ?', opts: ['Technology is everywhere in our modern world.', 'The smartphone has changed my life more than any other technology.', 'There are a lot of technologies and I will talk about one of them.'], a: 1, why: 'Elle nomme tout de suite la technologie : le lecteur sait de quoi tu parles.' }
+      { q: 'Question: "Do you prefer working alone or in a team?" Which is the best first sentence?', opts: ['In the following part, we will see the advantages and disadvantages of both.', 'I prefer working in a team, because complex projects need different skills.', 'This is a very interesting question that many people ask.'], a: 1, why: 'It answers directly and already gives the reason.' },
+      { q: 'Question: "Describe a place you enjoyed visiting." Best first sentence?', opts: ['In this essay I am going to talk about a place.', 'There are many places in the world that people like.', 'One place I really enjoyed visiting is the car museum at Near East University in Cyprus.'], a: 2, why: 'Concrete and personal from the first word: that is your strength, use it straight away.' },
+      { q: 'Question: "Should university education be free?" Best first sentence?', opts: ['In my view, university education should be free, because talent should matter more than money.', 'Nowadays, education is a very important topic in our society.', 'Firstly, I will explain my opinion and secondly I will give examples.'], a: 0, why: 'A clear position + a reason in one sentence. "Nowadays… very important topic" is an empty sentence.' },
+      { q: 'Question: "What technology has changed your life the most?" Best first sentence?', opts: ['Technology is everywhere in our modern world.', 'The smartphone has changed my life more than any other technology.', 'There are a lot of technologies and I will talk about one of them.'], a: 1, why: 'It names the technology immediately: the reader knows what you are talking about.' }
     ]
   }
 ];
 
 /* Amorces de phrases à mémoriser (pour écrire plus vite) */
 window.STARTERS = [
-  ['Donner ton avis', ['In my view,', 'I strongly believe that', 'From my experience,']],
-  ['Ajouter une idée', ['In addition,', 'What is more,', 'Another reason is that']],
-  ['Donner un exemple', ['For example, when I', 'A good example of this is', 'This was the case when']],
-  ['Expliquer une cause', ['This is mainly because', 'The main reason is that', 'This is due to']],
-  ['Donner une conséquence', ['As a result,', 'That is why', 'For this reason,']],
-  ['Opposer', ['However,', 'On the other hand,', 'Although']],
-  ['Conclure', ['Overall,', 'All in all,', 'For these reasons,']]
+  ['Giving your opinion', ['In my view,', 'I strongly believe that', 'From my experience,']],
+  ['Adding an idea', ['In addition,', 'What is more,', 'Another reason is that']],
+  ['Giving an example', ['For example, when I', 'A good example of this is', 'This was the case when']],
+  ['Explaining a cause', ['This is mainly because', 'The main reason is that', 'This is due to']],
+  ['Giving a consequence', ['As a result,', 'That is why', 'For this reason,']],
+  ['Contrasting', ['However,', 'On the other hand,', 'Although']],
+  ['Concluding', ['Overall,', 'All in all,', 'For these reasons,']]
 ];

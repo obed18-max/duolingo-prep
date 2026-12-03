@@ -1,17 +1,18 @@
 /* DET Prep — cœur : stockage, répétition espacée, carnet d'erreurs, interface, voix, sauvegarde. */
 (function () {
   'use strict';
-  const VERSION = '2.0.1';
+  const VERSION = '2.1.0';
   const CHANGELOG = [
-    ['2.0.1', '3 déc. 2026', ['« Trouve la faute » : consigne plus claire, gros bouton « ✓ Aucune faute » pour les phrases correctes, explication adaptée.']],
-    ['2.0.0', '1 déc. 2026', [
-      'Nouvelle app ELIP 3 Prep : tout est centré sur ELIP 3 (22 février → 16 avril 2027), objectif 85 %.',
-      'Niveau estimé en % dans 5 piliers (lecture, écoute, écriture, oral, compétences académiques), avec les barres 75 % et 85 %.',
-      'Test de placement, examen blanc ELIP hebdomadaire, programme de 12 semaines jusqu\'au 22 février.',
-      'Lecture analytique (TOEFL/IELTS : idée principale, inférence, Vrai/Faux/Non mentionné), cours magistraux avec prise de notes.',
-      'Essai argumentatif, paragraphe, essai intégré texte + cours (CAEL/TOEFL), notés avec une grille de type ELIP.',
-      'Discussion « building on », mini-présentations, APA 7, paraphrase avec détecteur de plagiat, registre académique.',
-      'Tes fautes habituelles, la grammaire C1 et le vocabulaire académique sont gardés ; les exercices DET restent comme entraînement.'
+    ['2.1.0', 'Dec 3, 2026', ['The whole app is now in English (only the French translations of vocabulary words remain).']],
+    ['2.0.1', 'Dec 3, 2026', ['"Find the mistake": clearer instructions and a big "✓ No mistake" button for correct sentences.']],
+    ['2.0.0', 'Dec 1, 2026', [
+      'New ELIP 3 Prep app: everything is focused on ELIP 3 (February 22 → April 16, 2027), target 85%.',
+      'Estimated level in % for 5 pillars (reading, listening, writing, speaking, academic skills), with 75% and 85% markers.',
+      'Placement test, weekly ELIP mock exam, 12-week programme until February 22.',
+      'Analytical reading (TOEFL/IELTS: main idea, inference, True/False/Not Given), lectures with note-taking.',
+      'Argumentative essay, paragraph, integrated reading + lecture essay (CAEL/TOEFL), graded with an ELIP-style rubric.',
+      '"Building on" discussions, mini-presentations, APA 7, paraphrasing with a plagiarism checker, academic register.',
+      'Your usual mistakes, C1 grammar and academic vocabulary are kept; DET exercises remain for practice.'
     ]]
   ];
   const KEY = 'elip_store';
@@ -52,7 +53,7 @@
   function save() {
     clearTimeout(saveT);
     saveT = setTimeout(() => {
-      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Stockage plein : fais une sauvegarde'); }
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Storage full: make a backup'); }
       if (App.sync) App.sync(S);
     }, 120);
   }
@@ -82,21 +83,21 @@
 
   /* ---------- carnet d'erreurs ---------- */
   const CATS = {
-    sens: ['Mot qui a les bonnes lettres mais pas le bon sens', '🎯'],
+    sens: ['Right letters, wrong meaning', '🎯'],
     collocation: ['Collocation', '🔗'],
-    orthographe: ['Orthographe', '✏️'],
-    'adj-s': ['Adjectif accordé (-s)', '🅰️'],
-    pluriel: ['Pluriel oublié', '➕'],
-    majuscule: ['Majuscule', '🔠'],
-    confusion: ['Mots confondus (chance/change, raise/rise)', '🔀'],
-    calque: ['Calque du français', '🇫🇷'],
-    'mot-outil': ['Mot-outil (préposition, article)', '🧩'],
-    grammaire: ['Grammaire', '📐'],
-    'faux-ami': ['Faux ami', '🎭'],
-    cognat: ['Cognat non reconnu', '🔍'],
-    remplissage: ['Phrase de remplissage / piège', '🫧'],
-    ponctuation: ['Ponctuation', '❗'],
-    registre: ['Registre académique', '🎩']
+    orthographe: ['Spelling', '✏️'],
+    'adj-s': ['Adjective with -s', '🅰️'],
+    pluriel: ['Missing plural', '➕'],
+    majuscule: ['Capital letter', '🔠'],
+    confusion: ['Confused words (chance/change, raise/rise)', '🔀'],
+    calque: ['French-style word or phrase', '🇫🇷'],
+    'mot-outil': ['Function word (preposition, article)', '🧩'],
+    grammaire: ['Grammar', '📐'],
+    'faux-ami': ['False friend', '🎭'],
+    cognat: ['Cognate not recognised', '🔍'],
+    remplissage: ['Filler sentence / trap', '🫧'],
+    ponctuation: ['Punctuation', '❗'],
+    registre: ['Academic register', '🎩']
   };
   function logError(e) {
     S.errors.push(Object.assign({ t: Date.now(), d: today() }, e));
@@ -126,7 +127,7 @@
       if (S.streak.last !== t) {
         S.streak.n = (S.streak.last === addDays(t, -1)) ? S.streak.n + 1 : 1;
         S.streak.last = t; save();
-        confetti(); toast('Plan du jour terminé ! 🔥 ' + S.streak.n);
+        confetti(); toast('Daily plan complete! 🔥 ' + S.streak.n);
       }
     }
     save();
@@ -142,11 +143,11 @@
     if (onMount) onMount($('#sheetBody'));
   }
   // Remplace confirm() (bloqué dans Claude) : feuille avec deux boutons
-  function ask(msg, okLabel = 'Oui', danger) {
+  function ask(msg, okLabel = 'Yes', danger) {
     return new Promise(res => {
       let done = false; const fin = v => { if (done) return; done = true; closeSheet(); $('#scrim').removeEventListener('click', no); res(v); };
       const no = () => fin(false);
-      sheet(`<h3 style="margin-top:6px">${esc(msg)}</h3><div class="btns" style="margin-top:14px"><button class="btn sec" id="askNo">Annuler</button><button class="btn ${danger ? 'red' : ''}" id="askYes">${esc(okLabel)}</button></div>`, b => {
+      sheet(`<h3 style="margin-top:6px">${esc(msg)}</h3><div class="btns" style="margin-top:14px"><button class="btn sec" id="askNo">Cancel</button><button class="btn ${danger ? 'red' : ''}" id="askYes">${esc(okLabel)}</button></div>`, b => {
         $('#askNo', b).onclick = no; $('#askYes', b).onclick = () => fin(true);
       });
       $('#scrim').addEventListener('click', no);
@@ -164,7 +165,7 @@
     async close(force) {
       if (!RUN) return;
       if (!force && RUN.dirty && RUN.dirty()) {
-        if (!(await ask('Quitter ? Ce que tu as déjà fait est gardé.', 'Quitter'))) return;
+        if (!(await ask('Quit? What you have already done is saved.', 'Quit'))) return;
       }
       if (!RUN) return;
       if (!force && App.onQuit) { const q = App.onQuit; App.onQuit = null; q(); }
@@ -207,7 +208,7 @@
   function speak(text, opts = {}) {
     const end = () => { if (opts.onend) { const f = opts.onend; opts.onend = null; f(); } };
     if (App.ai && App.ai.tts && App.ai.tts(text, opts, end)) return;
-    if (!window.speechSynthesis) { toast('Voix indisponible sur ce navigateur'); setTimeout(end, 1500); return; }
+    if (!window.speechSynthesis) { toast('Voice not available in this browser'); setTimeout(end, 1500); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const vs = voices(); const v = (opts.voice && vs.find(x => x.name === opts.voice)) || vs.find(x => x.name === S.settings.voice) || vs.find(x => /en-US/i.test(x.lang)) || vs[0];
@@ -256,9 +257,9 @@
       const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
       json = await new Response(ds).text();
     } else if (code.startsWith('DETJ1:')) json = decodeURIComponent(escape(atob(code.slice(6))));
-    else throw new Error('Code non reconnu');
+    else throw new Error('Code not recognised');
     const o = JSON.parse(json);
-    if (!o || !o.settings || !o.srs) throw new Error('Code incomplet');
+    if (!o || !o.settings || !o.srs) throw new Error('Incomplete code');
     localStorage.setItem(KEY, JSON.stringify(o)); load(); applySettings(); App.refresh();
   }
 
@@ -271,7 +272,7 @@
   function renderHeader() { $('#streak').textContent = '🔥 ' + (S.streak.last >= addDays(today(), -1) ? S.streak.n : 0); }
 
   /* ---------- navigation ---------- */
-  const TITLES = { today: 'ELIP 3 Prep', path: 'Parcours', exam: 'Examen', progress: 'Progrès', more: 'Plus' };
+  const TITLES = { today: 'ELIP 3 Prep', path: 'Practice', exam: 'Exams', progress: 'Progress', more: 'More' };
   const pages = {};
   let current = 'today';
   function show(tab) {

@@ -32,16 +32,16 @@
     if (!s) return;
     A.ai.sample = s; A.ai.ready = true;
     A.ai.explain = async (ctx, wrong, right, el) => {
-      el.innerHTML = '<p class="muted">🤖 Claude réfléchit…</p>';
-      const prompt = `Tu es un coach d'anglais pour Obed, francophone (niveau B2+, se prépare à ELIP 3 à l'University of Windsor, objectif 85 %).
-Phrase : "${ctx}"
-Mot attendu : "${right}". Obed a écrit : "${wrong}".
-En français, en 3 phrases courtes maximum : (1) pourquoi "${right}" est le bon mot ici (sens, collocation ou grammaire, avec le terme de grammaire français), (2) pourquoi "${wrong}" ne va pas, (3) une astuce pour s'en souvenir. Puis une autre phrase d'exemple en anglais avec "${right}". Pas de titre, pas de liste.`;
+      el.innerHTML = '<p class="muted">🤖 Claude is thinking…</p>';
+      const prompt = `You are an English coach for Obed, a French speaker (B2+ level, preparing for ELIP 3 at the University of Windsor, target 85%).
+Sentence: "${ctx}"
+Expected word: "${right}". Obed wrote: "${wrong}".
+In simple English, in at most 3 short sentences: (1) why "${right}" is the right word here (meaning, collocation or grammar), (2) why "${wrong}" does not fit, (3) a tip to remember it. Then one more example sentence with "${right}". No title, no list.`;
       try {
         const r = await s(prompt, { modelTier: 'quick', onText: ({ text }) => { el.innerHTML = '<p>🤖 ' + A.esc(text) + '</p>'; } });
         el.innerHTML = '<p>🤖 ' + A.esc(r.text) + '</p>';
       } catch (e) {
-        el.innerHTML = '<p class="muted">IA indisponible pour le moment' + (e && e.code === 'rate_limited' ? ' (trop de demandes, réessaie plus tard)' : '') + '.</p>';
+        el.innerHTML = '<p class="muted">AI is not available right now' + (e && e.code === 'rate_limited' ? ' (too many requests, try again later)' : '') + '.</p>';
         if (e && e.code === 'not_granted') A.ai.sample = null;
       }
     };

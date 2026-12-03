@@ -15,7 +15,7 @@ window.LTYPE = [
 ];
 
 window.ILISTEN = [
-  { id: 'il1', t: 'Inscription à un cours', scene: 'You are a student. You go to the student services office to register for a course.',
+  { id: 'il1', t: 'Registering for a course', scene: 'You are a student. You go to the student services office to register for a course.',
     complete: 'Welcome to the {student} services office. Registration for spring courses is open until the {fifteenth} of January. To register, you need your student {number} and the code of each course. If a course is {full}, you can join the waiting {list} online.',
     convo: [
       { b: 'Hi there! How can I help you today?', o: ['I would like to register for a statistics course.', 'Yes, it is very helpful.', 'I registered yesterday at noon.', 'Thank you, you too.'], a: 0 },
@@ -25,7 +25,7 @@ window.ILISTEN = [
       { b: 'Done! You\'re registered. Anything else?', o: ['No, that\'s all. Thanks for your help.', 'Yes, I am registered.', 'Anything is possible.', 'I will register later.'], a: 0 }
     ],
     model: 'A student went to the student services office to register for a statistics course. The staff member asked for his student number and explained that the Tuesday group was already full. She offered an online group on Thursday at four o\'clock, and the student accepted it, so he was finally registered.' },
-  { id: 'il2', t: 'Problème de logement', scene: 'You are renting a flat. You call your landlord because there is a problem with the heating.',
+  { id: 'il2', t: 'A housing problem', scene: 'You are renting a flat. You call your landlord because there is a problem with the heating.',
     complete: 'Hello, this is the property {management} office. Our office is open from Monday to {Friday}, nine to five. For urgent {repairs}, such as water leaks or heating {problems}, please call the emergency {line}.',
     convo: [
       { b: 'Hello, Mark speaking. What can I do for you?', o: ['Hi Mark, it\'s about the flat. The heating isn\'t working.', 'I can do many things.', 'I speak English and French.', 'Fine, and you?'], a: 0 },
@@ -35,7 +35,7 @@ window.ILISTEN = [
       { b: 'Perfect. He\'ll come around nine. Sorry for the trouble.', o: ['No problem. Thank you for reacting so quickly.', 'You are in trouble.', 'Nine is too many.', 'Sorry, I can\'t hear you.'], a: 0 }
     ],
     model: 'A tenant called his landlord, Mark, because the heating in his flat had stopped working on Sunday night. Mark asked if the boiler was switched on, and the tenant said it was on but did not work. Mark agreed to send a technician the next morning at around nine, while the tenant would be at home.' },
-  { id: 'il3', t: 'Projet de groupe', scene: 'You are a university student. A classmate talks to you about your group project.',
+  { id: 'il3', t: 'A group project', scene: 'You are a university student. A classmate talks to you about your group project.',
     complete: 'For the final project, each group must {analyse} a real company and propose {improvements} to one of its processes. The written report should not be {longer} than ten pages, and each group will give a fifteen-minute {presentation} in the last {week} of term.',
     convo: [
       { b: 'Hey! Have you chosen a company for our project yet?', o: ['Not yet. I was thinking of the car factory near the airport.', 'I chose a project yesterday.', 'Yes, I have a company of friends.', 'The project is very long.'], a: 0 },
@@ -45,7 +45,7 @@ window.ILISTEN = [
       { b: 'Wednesday works. I\'ll book a room in the library.', o: ['Perfect, see you then.', 'I don\'t have a book.', 'The library is a room.', 'Wednesday is in the middle.'], a: 0 }
     ],
     model: 'Two classmates discussed their group project. They chose to study a car factory near the airport, because one of them has a cousin who works there and could help them get data. They agreed that one person would do the interviews and the other would analyse the data, and they decided to meet on Wednesday in the library.' },
-  { id: 'il4', t: 'Chez le médecin', scene: 'You are at a clinic. You speak to the receptionist and then to a nurse.',
+  { id: 'il4', t: 'At the clinic', scene: 'You are at a clinic. You speak to the receptionist and then to a nurse.',
     complete: 'Thank you for calling the city clinic. If you would like to make an {appointment}, please press one. For test {results}, press two. Please note that the clinic is {closed} on public holidays. In case of {emergency}, call one one {two}.',
     convo: [
       { b: 'Good morning. Do you have an appointment?', o: ['Yes, at ten thirty with Dr. Lopez.', 'Good morning, I have a car.', 'No, I don\'t like doctors.', 'It is ten thirty.'], a: 0 },
@@ -55,7 +55,7 @@ window.ILISTEN = [
       { b: 'All right. The doctor will see you in about ten minutes.', o: ['Ten minutes is a long time ago.', 'Thank you, I\'ll wait here.', 'See you in ten years.', 'The doctor is busy.'], a: 1 }
     ],
     model: 'A patient arrived at a clinic for an appointment with Dr. Lopez at ten thirty. The receptionist asked him to fill in a form, and he borrowed a pen. He explained that he had had a sore throat and a fever for three days and that paracetamol had not helped much. He was told that the doctor would see him in about ten minutes.' },
-  { id: 'il5', t: 'Entretien de stage', scene: 'You are at an interview for an internship in a manufacturing company.',
+  { id: 'il5', t: 'An internship interview', scene: 'You are at an interview for an internship in a manufacturing company.',
     complete: 'Our company {manufactures} parts for the automotive industry. Interns join the quality {department} for twelve weeks. During this time, they {collect} data on the production line, identify the main causes of {defects}, and present their {recommendations} to the managers.',
     convo: [
       { b: 'Thanks for coming. Could you tell me a little about yourself?', o: ['I am an industrial engineering student, and I\'m interested in quality improvement.', 'I came by bus.', 'Myself is good, thank you.', 'I am tall.'], a: 0 },

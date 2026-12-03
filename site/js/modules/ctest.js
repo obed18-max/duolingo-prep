@@ -48,21 +48,21 @@
     const t = typedFull.toLowerCase(), a = answer.toLowerCase();
     const col = findColloc(a, ctxWords);
     const trap = item && item.trap && item.trap.some(x => x.toLowerCase() === t);
-    if (t.length <= shown(a)) return { cat: 'sens', why: 'Tu n\'as pas complété ce mot. Au test, un mot vide = point perdu : tente toujours quelque chose.' };
+    if (t.length <= shown(a)) return { cat: 'sens', why: 'You did not complete this word. An empty answer = a lost point: always try something.' };
     if (trap || (words().has(t) && t !== a)) {
-      let why = '« ' + esc(typedFull) + ' » est un vrai mot, mais il ne va pas dans cette phrase. Relis la phrase entière : le sens doit coller, pas seulement les lettres.';
-      if (col) why += ' Ici, c\'est la collocation <b>' + esc(col[0]) + '</b> (' + esc(col[1]) + ').';
+      let why = '"' + esc(typedFull) + '" is a real word, but it does not fit this sentence. Reread the whole sentence: the meaning must fit, not just the letters.';
+      if (col) why += ' Here, it is the collocation <b>' + esc(col[0]) + '</b> (' + esc(col[1]) + ').';
       return { cat: col ? 'collocation' : 'sens', why };
     }
     if (lev(t, a) <= 2) {
-      const w = { cat: 'orthographe', why: 'Presque ! C\'est une faute d\'orthographe.' };
-      if (/s$/.test(a) && !/s$/.test(t)) { w.cat = 'pluriel'; w.why = 'Le nom est au pluriel ici : regarde les mots autour (many, several, two…).'; }
-      if (/ing$/.test(a) && !/ing$/.test(t)) { w.cat = 'grammaire'; w.why = 'Il faut la forme en -ing (après une préposition ou un verbe comme enjoy, avoid…).'; }
-      if (/ed$/.test(a) && !/ed$/.test(t)) { w.cat = 'grammaire'; w.why = 'Il faut le passé ou le participe passé (-ed) : regarde le temps de la phrase.'; }
+      const w = { cat: 'orthographe', why: 'Almost! It is a spelling mistake.' };
+      if (/s$/.test(a) && !/s$/.test(t)) { w.cat = 'pluriel'; w.why = 'The noun is plural here: look at the words around it (many, several, two…).'; }
+      if (/ing$/.test(a) && !/ing$/.test(t)) { w.cat = 'grammaire'; w.why = 'You need the -ing form (after a preposition or a verb like enjoy, avoid…).'; }
+      if (/ed$/.test(a) && !/ed$/.test(t)) { w.cat = 'grammaire'; w.why = 'You need the past tense or past participle (-ed): look at the tense of the sentence.'; }
       return w;
     }
-    if (col) return { cat: 'collocation', why: 'Collocation à retenir : <b>' + esc(col[0]) + '</b> (' + esc(col[1]) + ').' };
-    return { cat: 'sens', why: 'Ce n\'est pas le mot attendu. Cherche un mot qui a du sens avec les mots autour.' };
+    if (col) return { cat: 'collocation', why: 'Collocation to remember: <b>' + esc(col[0]) + '</b> (' + esc(col[1]) + ').' };
+    return { cat: 'sens', why: 'This is not the expected word. Look for a word that makes sense with the words around it.' };
   }
 
   function letterDiff(answer, typedSuffix, pre) {
@@ -127,10 +127,10 @@
         A.runner.progress(idx / queue.length);
         body.innerHTML = `
           <div class="instr">Type the missing letters to complete the text below.</div>
-          ${q.retry ? '<div class="fb warn"><b>On réessaie</b> cette phrase ratée tout à l\'heure.</div>' : ''}
+          ${q.retry ? '<div class="fb warn"><b>Let\'s try again</b>: you missed this sentence earlier.</div>' : ''}
           <div class="passage" id="fibP">${esc(p.before)}<span class="gap">${esc(p.word.slice(0, pre))}${gapInput(p.word.length - pre, 0)}</span>${esc(p.after)}</div>
           <div id="fibFb"></div>`;
-        foot.innerHTML = `<button class="btn" id="fibGo">Valider</button>`;
+        foot.innerHTML = `<button class="btn" id="fibGo">Check</button>`;
         const ins = wireInputs(body, () => submit());
         setTimeout(() => ins[0].focus(), 250);
         A.$('#fibGo').onclick = () => phase === 'answer' ? submit() : phase === 'reread' ? grade() : next();
@@ -140,9 +140,9 @@
           if (A.S.settings.reread && ins[0].value.length) {
             phase = 'reread';
             const full = p.word.slice(0, pre) + ins[0].value;
-            A.$('#fibFb').innerHTML = `<div class="reread"><b>👀 Relis la phrase entière.</b> Est-ce qu'elle a du sens ?<p>${esc(p.before)}<mark>${esc(full)}</mark>${esc(p.after)}</p></div>`;
-            foot.innerHTML = `<div class="btns"><button class="btn sec" id="fibFix">Je corrige</button><button class="btn" id="fibGo2">Oui, je valide</button></div>`;
-            A.$('#fibFix').onclick = () => { phase = 'answer'; A.$('#fibFb').innerHTML = ''; foot.innerHTML = '<button class="btn" id="fibGo">Valider</button>'; A.$('#fibGo').onclick = () => submit(); ins[0].focus(); ins[0].select(); };
+            A.$('#fibFb').innerHTML = `<div class="reread"><b>👀 Reread the whole sentence.</b> Does it make sense?<p>${esc(p.before)}<mark>${esc(full)}</mark>${esc(p.after)}</p></div>`;
+            foot.innerHTML = `<div class="btns"><button class="btn sec" id="fibFix">Let me fix it</button><button class="btn" id="fibGo2">Yes, submit</button></div>`;
+            A.$('#fibFix').onclick = () => { phase = 'answer'; A.$('#fibFb').innerHTML = ''; foot.innerHTML = '<button class="btn" id="fibGo">Check</button>'; A.$('#fibGo').onclick = () => submit(); ins[0].focus(); ins[0].select(); };
             A.$('#fibGo2').onclick = () => grade();
           } else grade();
         }
@@ -164,12 +164,12 @@
             const c = classify(p.word, full, it, (p.before + ' ' + p.after).match(/[A-Za-z]+/g) || []);
             if (it.k === 'c' && c.cat === 'sens') c.cat = 'collocation';
             gap.insertAdjacentHTML('beforeend', `<span class="fix">${esc(p.word)}</span>`);
-            html = `<div class="fb ko"><div style="display:flex;gap:10px;align-items:center">${A.mascot(false)}<div><h3>✕ ${timeout ? 'Temps écoulé' : 'Pas tout à fait'}</h3></div></div>
-              <p>Ta réponse : <b>${esc(full) || '—'}</b> · Bonne réponse : <b>${esc(p.word)}</b></p>
+            html = `<div class="fb ko"><div style="display:flex;gap:10px;align-items:center">${A.mascot(false)}<div><h3>✕ ${timeout ? 'Time is up' : 'Not quite'}</h3></div></div>
+              <p>Your answer: <b>${esc(full) || '—'}</b> · Correct answer: <b>${esc(p.word)}</b></p>
               <p style="font-size:1.25em">${letterDiff(p.word, typed, pre)}</p>
               <p>${c.why}</p><p>💡 ${it.fr}</p>
-              <button class="btn sec" id="fibLesson" style="margin-top:8px">Revoir la leçon</button>
-              ${A.ai && A.ai.sample ? '<button class="btn sec" id="fibAi" style="margin-top:8px">🤖 Explique-moi</button><div id="fibAiOut"></div>' : ''}</div>`;
+              <button class="btn sec" id="fibLesson" style="margin-top:8px">Review the lesson</button>
+              ${A.ai && A.ai.sample ? '<button class="btn sec" id="fibAi" style="margin-top:8px">🤖 Explain it to me</button><div id="fibAiOut"></div>' : ''}</div>`;
             A.logError({ cat: c.cat, src: 'fib', wrong: full, right: p.word, ctx: p.before + p.word + p.after, why: it.fr, ref: 'fib:' + it.id });
             mistakes.push({ wrong: full, right: p.word, ctx: p.before + '___' + p.after });
             // revient dans la séance 3 questions plus tard (une fois)
@@ -178,11 +178,11 @@
           if (!q.retry || right) A.srs.grade('fib:' + it.id, right);
           const seen = A.S.seen.fib || (A.S.seen.fib = {});
           seen[it.id] = (seen[it.id] || 0) + 1; A.save();
-          A.$('#fibFb').innerHTML = html + `<button class="btn sec" id="fibSpeak" style="margin-top:8px">▶ Écouter la phrase</button>`;
+          A.$('#fibFb').innerHTML = html + `<button class="btn sec" id="fibSpeak" style="margin-top:8px">▶ Listen to the sentence</button>`;
           A.$('#fibSpeak').onclick = () => A.speak(p.before + p.word + p.after);
           const les = A.$('#fibLesson'); if (les) les.onclick = () => A.modules.lessons.forItem(it);
           const ai = A.$('#fibAi'); if (ai) ai.onclick = () => { ai.remove(); A.ai.explain(p.before + p.word + p.after, full, p.word, A.$('#fibAiOut')); };
-          foot.innerHTML = `<button class="btn ${right ? 'green' : ''}" id="fibNext">Continuer</button>`;
+          foot.innerHTML = `<button class="btn ${right ? 'green' : ''}" id="fibNext">Continue</button>`;
           A.$('#fibNext').onclick = next;
         }
         function next() { idx++; mod.render(body, foot); }
@@ -193,10 +193,10 @@
       A.runner.timer(null); A.runner.progress(1);
       const firstTry = queue.filter(q => !q.retry).length;
       body.innerHTML = `<div style="text-align:center;margin-top:24px">${A.mascot(ok / Math.max(total, 1) >= .7)}
-        <h2>Série terminée</h2><p style="font-size:2em;font-weight:800;margin:4px 0">${ok}/${total}</p>
-        <p class="muted">${firstTry} phrases, plus les réessais</p></div>
-        ${mistakes.length ? `<h3>À retenir</h3><div class="list">${mistakes.map(m => `<div class="row"><div class="tx"><b>${esc(m.right)}</b><small>${esc(m.ctx)} · tu as écrit « ${esc(m.wrong)} »</small></div></div>`).join('')}</div><p class="muted">Ces mots reviennent demain en révision.</p>` : '<p style="text-align:center">Aucune erreur. 👏</p>'}`;
-      foot.innerHTML = `<button class="btn" id="fibEnd">Terminer</button>`;
+        <h2>Set complete</h2><p style="font-size:2em;font-weight:800;margin:4px 0">${ok}/${total}</p>
+        <p class="muted">${firstTry} sentences, plus retries</p></div>
+        ${mistakes.length ? `<h3>To remember</h3><div class="list">${mistakes.map(m => `<div class="row"><div class="tx"><b>${esc(m.right)}</b><small>${esc(m.ctx)} · you wrote "${esc(m.wrong)}\"</small></div></div>`).join('')}</div><p class="muted">These words come back tomorrow for review.</p>` : '<p style="text-align:center">No mistakes. 👏</p>'}`;
+      foot.innerHTML = `<button class="btn" id="fibEnd">Finish</button>`;
       A.$('#fibEnd').onclick = () => { A.record('reading', ok, total); total = 0; A.runner.close(true); if (opts.onDone) opts.onDone(); };
     }
     A.runner.open(mod);
@@ -248,8 +248,8 @@
         const html = built.parts.map(ps => ps.map(x => x.g ? `<span class="gap">${esc(x.g.word.slice(0, x.g.pre))}${gapInput(x.g.word.length - x.g.pre, x.g.i)}</span>${esc(x.g.punct)}` : esc(x.t)).join('')).join(' ');
         body.innerHTML = `<div class="instr">Type the missing letters to complete the text below.</div>
           <div class="passage" id="racP">${html}</div><div id="racFb"></div>
-          <p class="muted">${built.gaps.length} mots à compléter · ${esc(passage.t)}</p>`;
-        foot.innerHTML = `<button class="btn" id="racGo">Valider</button>`;
+          <p class="muted">${built.gaps.length} words to complete · ${esc(passage.t)}</p>`;
+        foot.innerHTML = `<button class="btn" id="racGo">Check</button>`;
         ins = wireInputs(body, () => submit());
         A.$('#racGo').onclick = () => submit();
         A.runner.timer(180, () => grade(true));
@@ -258,11 +258,11 @@
           if (A.S.settings.reread) {
             phase = 'reread';
             const hl = g => { const v = g.word.slice(0, g.pre) + (ins[g.i].value || '…'); return `<mark>${esc(v)}</mark>${esc(g.punct)}`; };
-            A.$('#racFb').innerHTML = `<div class="reread"><b>👀 Relis chaque phrase avec tes mots.</b> Un mot qui a les bonnes lettres mais pas le bon sens ? Corrige-le maintenant.
+            A.$('#racFb').innerHTML = `<div class="reread"><b>👀 Reread each sentence with your words.</b> A word with the right letters but the wrong meaning? Fix it now.
               ${built.sents.map((_, si) => built.parts[si].some(x => x.g) ? `<p>${sentenceText(built, si, hl)}</p>` : '').join('')}</div>`;
             A.$('#racFb').scrollIntoView({ behavior: 'smooth' });
-            foot.innerHTML = `<div class="btns"><button class="btn sec" id="racFix">Je corrige</button><button class="btn" id="racOk">Je valide</button></div>`;
-            A.$('#racFix').onclick = () => { phase = 'answer'; A.$('#racFb').innerHTML = ''; foot.innerHTML = '<button class="btn" id="racGo">Valider</button>'; A.$('#racGo').onclick = () => submit(); A.$('#racP').scrollIntoView({ behavior: 'smooth' }); };
+            foot.innerHTML = `<div class="btns"><button class="btn sec" id="racFix">Let me fix it</button><button class="btn" id="racOk">Submit</button></div>`;
+            A.$('#racFix').onclick = () => { phase = 'answer'; A.$('#racFb').innerHTML = ''; foot.innerHTML = '<button class="btn" id="racGo">Check</button>'; A.$('#racGo').onclick = () => submit(); A.$('#racP').scrollIntoView({ behavior: 'smooth' }); };
             A.$('#racOk').onclick = () => grade();
           } else grade();
         }
@@ -292,14 +292,14 @@
           const pct = Math.round(ok / built.gaps.length * 100);
           seen[passage.id] = { n: ((seen[passage.id] || {}).n || 0) + 1, best: Math.max(pct, (seen[passage.id] || {}).best || 0), last: A.today() };
           A.save();
-          A.$('#racFb').innerHTML = `<div class="fb ${pct >= 70 ? 'ok' : 'ko'}"><div style="display:flex;gap:10px;align-items:center">${A.mascot(pct >= 70)}<div><h3>${timeout ? '⏱ Temps écoulé · ' : ''}${ok}/${built.gaps.length} mots justes (${pct} %)</h3></div></div></div>
+          A.$('#racFb').innerHTML = `<div class="fb ${pct >= 70 ? 'ok' : 'ko'}"><div style="display:flex;gap:10px;align-items:center">${A.mascot(pct >= 70)}<div><h3>${timeout ? '⏱ Time is up · ' : ''}${ok}/${built.gaps.length} words correct (${pct}%)</h3></div></div></div>
             ${errs.map(e => `<div class="card"><p style="font-size:1.2em;margin:0">${letterDiff(e.g.word, e.typed, e.g.pre)}</p>
-              <p>Tu as écrit <b>${esc(e.full)}</b> → <b>${esc(e.g.word)}</b></p><p class="muted">${e.c.why}</p>
-              <p class="muted">« ${esc(built.sents[e.g.sent])} »</p>
-              ${A.ai && A.ai.sample ? `<button class="btn sec" data-ai="${e.g.i}" style="min-height:40px">🤖 Explique-moi</button><div id="aiOut${e.g.i}"></div>` : ''}</div>`).join('')}
-            ${errs.length ? '<p class="muted">Ces mots reviennent demain en révision, dans leur phrase.</p>' : ''}`;
+              <p>You wrote <b>${esc(e.full)}</b> → <b>${esc(e.g.word)}</b></p><p class="muted">${e.c.why}</p>
+              <p class="muted">"${esc(built.sents[e.g.sent])}"</p>
+              ${A.ai && A.ai.sample ? `<button class="btn sec" data-ai="${e.g.i}" style="min-height:40px">🤖 Explain it to me</button><div id="aiOut${e.g.i}"></div>` : ''}</div>`).join('')}
+            ${errs.length ? '<p class="muted">These words come back tomorrow for review, in their sentence.</p>' : ''}`;
           A.$$('[data-ai]', body).forEach(b => b.onclick = () => { const e = errs.find(x => x.g.i === +b.dataset.ai); b.remove(); A.ai.explain(built.sents[e.g.sent], e.full, e.g.word, A.$('#aiOut' + e.g.i)); });
-          foot.innerHTML = `<button class="btn" id="racNext">${round + 1 < rounds ? 'Paragraphe suivant' : 'Voir le bilan'}</button>`;
+          foot.innerHTML = `<button class="btn" id="racNext">${round + 1 < rounds ? 'Next paragraph' : 'See the summary'}</button>`;
           A.$('#racNext').onclick = () => { round++; mod.render(body, foot); A.$('#rBody').scrollTop = 0; };
         }
       },
@@ -308,10 +308,10 @@
     function end(body, foot) {
       A.runner.timer(null); A.runner.progress(1);
       const pct = Math.round(totOk / Math.max(totN, 1) * 100);
-      body.innerHTML = `<div style="text-align:center;margin-top:24px">${A.mascot(pct >= 70)}<h2>Read and Complete terminé</h2>
-        <p style="font-size:2em;font-weight:800;margin:4px 0">${pct} %</p><p class="muted">${totOk}/${totN} mots justes</p></div>
-        <div class="card"><b>Ton objectif pour 120 :</b> viser 80 % et plus ici. Ce qui fait la différence : relire chaque phrase finie, et penser collocation (solve <i>a problem</i>, take <i>place</i>).</div>`;
-      foot.innerHTML = `<button class="btn" id="racEnd">Terminer</button>`;
+      body.innerHTML = `<div style="text-align:center;margin-top:24px">${A.mascot(pct >= 70)}<h2>Read and Complete finished</h2>
+        <p style="font-size:2em;font-weight:800;margin:4px 0">${pct} %</p><p class="muted">${totOk}/${totN} words correct</p></div>
+        <div class="card"><b>Your goal:</b> aim for 80% or more here. What makes the difference: reread each finished sentence, and think in collocations (solve <i>a problem</i>, take <i>place</i>).</div>`;
+      foot.innerHTML = `<button class="btn" id="racEnd">Finish</button>`;
       A.$('#racEnd').onclick = () => { A.record('reading', totOk, totN); totN = 0; A.runner.close(true); if (opts.onDone) opts.onDone(); };
     }
     A.runner.open(mod);

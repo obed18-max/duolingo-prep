@@ -14,7 +14,7 @@
       const b = C().buildGaps(pas), g = b.gaps[+gi]; if (!g) return null;
       const parts = b.parts[g.sent]; let before = '', after = '', hit = false;
       parts.forEach(x => { const t = x.g ? x.g.word + x.g.punct : x.t; if (x.g && x.g.i === g.i) { hit = true; after += g.punct; } else if (hit) after += t; else before += t; });
-      return { ref, before, word: g.word, after, fr: 'Paragraphe « ' + pas.t + ' ».' };
+      return { ref, before, word: g.word, after, fr: 'Paragraph: "' + pas.t + '".' };
     }
     return null;
   }
@@ -32,7 +32,7 @@
         if (idx >= items.length) { if (opts.onDone) opts.onDone(ok, items.length); return; }
         const it = items[idx], pre = C().shown(it.word);
         A.runner.progress(idx / items.length);
-        body.innerHTML = `<div class="instr">Révision · complète le mot</div>
+        body.innerHTML = `<div class="instr">Review · complete the word</div>
           <div class="passage">${esc(it.before)}<span class="gap">${esc(it.word.slice(0, pre))}${C().gapInput(it.word.length - pre, 0)}</span>${esc(it.after)}</div><div id="rvFb"></div>`;
         foot.innerHTML = '<button class="btn" id="rvGo">Valider</button>';
         const ins = C().wireInputs(body, () => grade());
@@ -50,8 +50,8 @@
             const c = C().classify(it.word, full, it.item || null, (it.before + ' ' + it.after).match(/[A-Za-z]+/g) || []);
             A.logError({ cat: c.cat, src: 'revision', wrong: full, right: it.word, ctx: it.before + it.word + it.after, why: it.fr, ref: it.ref });
           }
-          A.$('#rvFb').innerHTML = `<div class="fb ${right ? 'ok' : 'ko'}"><h3>${right ? '✓ Retenu' : '✕ ' + esc(it.word)}</h3>${right ? '' : `<p style="font-size:1.2em">${C().letterDiff(it.word, ins[0].value, pre)}</p>`}<p class="muted">${it.fr}</p></div>`;
-          foot.innerHTML = '<button class="btn" id="rvNext">Continuer</button>';
+          A.$('#rvFb').innerHTML = `<div class="fb ${right ? 'ok' : 'ko'}"><h3>${right ? '✓ Remembered' : '✕ ' + esc(it.word)}</h3>${right ? '' : `<p style="font-size:1.2em">${C().letterDiff(it.word, ins[0].value, pre)}</p>`}<p class="muted">${it.fr}</p></div>`;
+          foot.innerHTML = '<button class="btn" id="rvNext">Continue</button>';
           A.$('#rvNext').onclick = next;
         }
         function next() { idx++; mod.render(body, foot); }
@@ -77,7 +77,7 @@
     };
     if (gaps.length) gapReview(A.shuffle(gaps), { onDone: afterGaps });
     else if (faultsDue || cogDue) afterGaps();
-    else { A.toast('Rien à réviser : on fait un mélange de tes fautes'); A.modules.faults.mixed({ n: 6, onDone: finish }); }
+    else { A.toast('Nothing due: here is a mix of your mistakes'); A.modules.faults.mixed({ n: 6, onDone: finish }); }
   }
 
   A.modules.review = { start, counts, gapItemFromRef };
