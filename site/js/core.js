@@ -1,8 +1,9 @@
 /* DET Prep — cœur : stockage, répétition espacée, carnet d'erreurs, interface, voix, sauvegarde. */
 (function () {
   'use strict';
-  const VERSION = '2.0.0';
+  const VERSION = '2.0.1';
   const CHANGELOG = [
+    ['2.0.1', '3 déc. 2026', ['« Trouve la faute » : consigne plus claire, gros bouton « ✓ Aucune faute » pour les phrases correctes, explication adaptée.']],
     ['2.0.0', '1 déc. 2026', [
       'Nouvelle app ELIP 3 Prep : tout est centré sur ELIP 3 (22 février → 16 avril 2027), objectif 85 %.',
       'Niveau estimé en % dans 5 piliers (lecture, écoute, écriture, oral, compétences académiques), avec les barres 75 % et 85 %.',

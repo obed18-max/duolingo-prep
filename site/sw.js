@@ -1,6 +1,6 @@
 /* Service worker : met en cache le code et les données (jamais d'enregistrement vocal).
    Changer CACHE à chaque ajout/modif de fichier. */
-const CACHE = 'elip-prep-v2.0.0';
+const CACHE = 'elip-prep-v2.0.1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/core.js', 'js/ai.js', 'js/today.js', 'js/pages.js', 'js/elip-pages.js', 'js/modules/elip.js', 'js/data/elip.js',
   'js/modules/ctest.js', 'js/modules/faults.js', 'js/modules/cognates.js', 'js/modules/review.js', 'js/modules/prod.js', 'js/modules/writing.js', 'js/modules/speaking.js', 'js/modules/listening.js', 'js/modules/ireading.js', 'js/modules/learn.js', 'js/modules/exam.js', 'js/modules/extras.js',

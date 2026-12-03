@@ -46,11 +46,11 @@
         A.runner.progress(idx / queue.length);
         if (it.fam.choice) return choice(body, foot, q);
         const toks = it.s.split(' ');
-        body.innerHTML = `<div class="instr">Trouve la faute.</div><p class="muted">${it.fam.icon} ${esc(it.fam.title)}</p>
+        body.innerHTML = `<div class="instr">Trouve la faute.</div><div class="card muted" style="padding:10px 14px">Touche le <b>mot faux</b>. Attention : certaines phrases sont <b>correctes</b> → appuie alors sur <b>« ✓ Aucune faute »</b> en bas.</div><p class="muted">${it.fam.icon} ${esc(it.fam.title)}</p>
           ${q.retry ? '<div class="fb warn">On réessaie cette phrase.</div>' : ''}
           <div class="card" style="font-size:1.15em;line-height:2.2">${toks.map((t, k) => `<button class="chip" data-k="${k}">${esc(t)}</button>`).join(' ')}</div>
           <div id="fFb"></div>`;
-        foot.innerHTML = '<button class="btn sec" id="fNone">Aucune faute</button>';
+        foot.innerHTML = '<button class="btn green" id="fNone">✓ Aucune faute : la phrase est correcte</button>';
         let done = false;
         const answer = k => {
           if (done) return; done = true;
@@ -67,8 +67,8 @@
           }
           if (!q.retry || right) A.srs.grade(it.id, right);
           A.$('#fFb').innerHTML = `<div class="fb ${right ? 'ok' : 'ko'}"><h3>${right ? '✓ Bien vu' : '✕ Pas tout à fait'}</h3>
-            ${it.bad ? `<p><s style="color:var(--red)">${esc(it.bad)}</s> → <b style="color:var(--green)">${esc(it.fix)}</b></p><p>✓ ${esc(corrected)}</p>` : '<p>Cette phrase était correcte. Ne corrige pas ce qui est juste !</p>'}
-            ${!right ? `<p class="muted">${it.fam.rule}</p>` : ''}</div>`;
+            ${it.bad ? `<p><s style="color:var(--red)">${esc(it.bad)}</s> → <b style="color:var(--green)">${esc(it.fix)}</b></p><p>✓ ${esc(corrected)}</p>` : `<p>Cette phrase était <b>correcte</b> : il fallait appuyer sur « ✓ Aucune faute ».</p><p>✓ ${esc(it.s)}</p><p class="muted">Ce piège t'entraîne à ne pas « corriger » ce qui est juste, comme au moment de relire ton essai.</p>`}
+            ${!right && it.bad ? `<p class="muted">${it.fam.rule}</p>` : ''}</div>`;
           foot.innerHTML = `<button class="btn ${right ? 'green' : ''}" id="fNext">Continuer</button>`;
           A.$('#fNext').onclick = () => { idx++; mod.render(body, foot); };
         };
