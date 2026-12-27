@@ -30,7 +30,10 @@
         ${row('🔁', 'Shadowing', 'listen, repeat, compare', 'data-a="shadow"')}
         ${row('📞', 'Live call', A.ai && A.ai.sample ? 'with Claude' : 'in the Claude version', 'data-a="call"')}</div>
       <div class="sect">🎓 Academic skills · ${lv('A')}</div><div class="list">
-        ${row('📚', 'APA 7 citations', '', 'data-a="apa"')}
+        ${row('📘', 'Lesson: APA 7 citations', 'read the course (5 min)', 'data-a="lapa"')}
+        ${row('📚', 'APA 7 citations', 'lesson + questions', 'data-a="apa"')}
+        ${row('📘', 'Lesson: paraphrasing', 'read the course (5 min)', 'data-a="lpara"')}
+        ${row('📘', 'Lesson: academic register', 'read the course (5 min)', 'data-a="lreg"')}
         ${row('🔄', 'Paraphrasing without plagiarism', 'detects copied word groups', 'data-a="paraph"')}
         ${row('🎩', 'Academic register', 'get → obtain, hedging, no contractions', 'data-a="reg"')}
         ${row('📐', 'C1 grammar', GRAMMAR.length + ' lessons', 'data-a="gram"')}
@@ -45,7 +48,7 @@
       lect: () => E.lecture(), ltype: () => M.listening.listenType(), ilisten: () => M.listening.interactive(),
       essay: () => E.essay(), para: () => E.essay({ para: true }), int: () => E.integrated(), typing: () => M.writing.typing(),
       disc: () => E.discussion(), pres: () => E.presentation(), rts: () => M.speaking.readThenSpeak(), shadow: () => M.speaking.shadowing(), call: () => M.extras.call(),
-      apa: () => E.skillQuiz('apa'), paraph: () => E.paraphrase(), reg: () => E.skillQuiz('register'),
+      apa: () => E.skillQuiz('apa'), lapa: () => E.lesson('apa'), lpara: () => E.lesson('paraphrase'), lreg: () => E.lesson('register'), paraph: () => E.paraphrase(), reg: () => E.skillQuiz('register'),
       gram: () => wA(M.learn.grammar, 'grammaire')({}), voc: () => M.learn.vocabList(), faults: faultsPick, col: () => M.lessons.collocs()
     };
     A.$$('[data-a]', el).forEach(b => b.onclick = act[b.dataset.a]);

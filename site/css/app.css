@@ -158,3 +158,4 @@ details summary{font-weight:600;cursor:pointer;min-height:28px}
 .bar i{display:block;height:100%;background:var(--accent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .tw{cursor:pointer;border-radius:3px}.tw:active{background:var(--fill)}
+.lesson{background:var(--card);border-radius:var(--r);padding:16px;line-height:1.55}.lesson .card{background:var(--card2);margin:10px 0;padding:12px}.lesson table{margin:8px 0}.lesson ol{padding-left:20px}.lesson li{margin:6px 0}

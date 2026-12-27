@@ -206,6 +206,7 @@
     const own = A.pick(srcs, 2).map(s => s.trim());
     let mc = 0, wr = [];
     run([
+      lessonScreens('paraphrase'),
       async (b, f) => { mc = await askQs(b, f, items.map(it => ({ q: 'Original: "' + it.src + '" — which is the best paraphrase?', o: it.o, a: it.a, w: it.w })), { title: 'Paraphrase (choose)', src: 'paraphrase', cat: 'calque' }); },
       ...own.map((s, k) => (b, f) => new Promise(r => {
         b.innerHTML = `<div class="instr">Paraphrase ${k + 1}/2 (write)</div><div class="card"><b>${esc(s)}</b></div><p class="muted">Change the words AND the structure, keep the meaning. No more than 3 words in a row from the original.</p><textarea id="pw" spellcheck="false" style="min-height:120px"></textarea><div id="pf"></div>`;
@@ -229,6 +230,7 @@
     const qs = A.pick(set, opts.n || 6);
     let ok;
     run([
+      ...(opts.noLesson ? [] : [lessonScreens(kind === 'apa' ? 'apa' : 'register')]),
       async (b, f) => { ok = await askQs(b, f, qs, { title: kind === 'apa' ? 'APA 7' : 'Academic register', src: kind, cat: kind === 'apa' ? 'grammaire' : 'calque' }); },
       (b, f) => result(b, f, 'A', Math.round(ok / qs.length * 100), kind === 'apa' ? 'APA citations' : 'Academic register')
     ], opts);
@@ -288,6 +290,33 @@
     ], opts);
   }
 
+
+  /* ---------- Leçon avant le quiz ---------- */
+  function lessonScreens(key) {
+    const L = ELESSON[key], seen = A.S.seen.lesson || (A.S.seen.lesson = {});
+    return (b, f) => new Promise(res => {
+      let i = -1;
+      const show = () => {
+        if (i < 0) {
+          b.innerHTML = `<div class="instr">📘 ${esc(L.t)}</div><div class="card"><p>This short lesson (${L.pages.length} pages, about 5 minutes) explains everything you need. Then you will answer a few questions.</p></div>`;
+          f.innerHTML = seen[key] ? '<div class="btns"><button class="btn sec" id="lsSkip">I know it: go to the questions</button><button class="btn" id="lsGo">Read the lesson</button></div>' : '<button class="btn" id="lsGo">Start the lesson</button>';
+          A.$('#lsGo').onclick = () => { i = 0; show(); };
+          if (A.$('#lsSkip')) A.$('#lsSkip').onclick = res;
+          return;
+        }
+        if (i >= L.pages.length) { seen[key] = A.today(); A.save(); return res(); }
+        const pg = L.pages[i];
+        A.runner.progress(i / L.pages.length * .5);
+        b.innerHTML = `<div class="instr">📘 ${esc(pg.h)}</div><div class="lesson">${pg.b}</div><p class="muted" style="text-align:center">${i + 1} / ${L.pages.length}</p>`;
+        f.innerHTML = `<div class="btns">${i > 0 ? '<button class="btn sec" id="lsBack">Back</button>' : ''}<button class="btn" id="lsNext">${i < L.pages.length - 1 ? 'Next' : 'Start the questions'}</button></div>`;
+        A.$('#lsNext').onclick = () => { i++; show(); b.scrollTop = 0; A.$('#rBody').scrollTop = 0; };
+        if (A.$('#lsBack')) A.$('#lsBack').onclick = () => { i--; show(); };
+      };
+      show();
+    });
+  }
+  function lesson(key) { run([lessonScreens(key), (b, f) => new Promise(r => { b.innerHTML = '<div class="fb ok"><h3>✓ Lesson finished</h3><p>You can read it again any time from the Practice tab.</p></div>'; f.innerHTML = '<button class="btn" id="x">Finish</button>'; A.$('#x').onclick = r; })], {}); }
+
   /* ---------- Compétences : leçons existantes comptées dans le pilier A ---------- */
   function wrapA(fn, label) {
     return (opts = {}) => {
@@ -306,13 +335,13 @@
   function chain(fns, done) { const go = k => k >= fns.length ? done() : fns[k](() => setTimeout(() => go(k + 1), 80)); go(0); }
   async function placement() {
     if (!(await A.ask('Placement test (≈ 45 min): reading, listening, skills, a written paragraph and a spoken response. It gives your starting level in the 5 pillars. Shall we start?', 'Start'))) return;
-    chain([d => reading({ onDone: d }), d => lecture({ onDone: d }), d => skillQuiz('apa', { n: 4, onDone: () => skillQuiz('register', { n: 4, onDone: d }) }), d => essay({ para: true, onDone: d }), d => discussion({ onDone: d })],
+    chain([d => reading({ onDone: d }), d => lecture({ onDone: d }), d => skillQuiz('apa', { n: 4, noLesson: true, onDone: () => skillQuiz('register', { n: 4, noLesson: true, onDone: d }) }), d => essay({ para: true, onDone: d }), d => discussion({ onDone: d })],
       () => { A.S.profile.placement = { d: A.today(), o: lvl.overall() }; A.save(); showLevel('Your starting level'); });
   }
   async function mock() {
     if (!(await A.ask('ELIP mock exam (≈ 90 min): reading, lecture, integrated essay, discussion, academic skills. Find a quiet place. Shall we start?', 'Start'))) return;
     const o0 = {}; Object.keys(PIL).forEach(p => o0[p] = lvl.n(p));
-    chain([d => reading({ exam: true, onDone: d }), d => lecture({ onDone: d }), d => integrated({ onDone: d }), d => discussion({ onDone: d }), d => skillQuiz('apa', { n: 4, onDone: () => skillQuiz('register', { n: 4, onDone: d }) })],
+    chain([d => reading({ exam: true, onDone: d }), d => lecture({ onDone: d }), d => integrated({ onDone: d }), d => discussion({ onDone: d }), d => skillQuiz('apa', { n: 4, noLesson: true, onDone: () => skillQuiz('register', { n: 4, noLesson: true, onDone: d }) })],
       () => {
         const r = {}; Object.keys(PIL).forEach(p => { const a = (A.S.lvl[p] || []).slice(o0[p]); r[p] = a.length ? Math.round(a.reduce((s, x) => s + x.p, 0) / a.length) : null; });
         const v = Object.values(r).filter(x => x != null); r.o = v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
@@ -329,5 +358,5 @@
   }
   function weakest() { const v = Object.keys(PIL).map(p => [p, lvl.get(p)]); const unk = v.find(x => x[1] == null); if (unk) return unk[0]; return v.sort((a, b) => a[1] - b[1])[0][0]; }
 
-  M.elip = { PIL, lvl, gauge, dashboard, col, reading, lecture, essay, integrated, paraphrase, skillQuiz, discussion, presentation, placement, mock, wrapA, weakest, sayLong, overlap, autoScore, scoreOral };
+  M.elip = { lesson, PIL, lvl, gauge, dashboard, col, reading, lecture, essay, integrated, paraphrase, skillQuiz, discussion, presentation, placement, mock, wrapA, weakest, sayLong, overlap, autoScore, scoreOral };
 })();

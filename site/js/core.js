@@ -1,8 +1,9 @@
 /* DET Prep — cœur : stockage, répétition espacée, carnet d'erreurs, interface, voix, sauvegarde. */
 (function () {
   'use strict';
-  const VERSION = '2.1.0';
+  const VERSION = '2.2.0';
   const CHANGELOG = [
+    ['2.2.0', 'Dec 27, 2026', ['A short lesson now comes before the APA, academic register and paraphrasing questions.', 'New "Lesson" rows in Practice to reread these courses any time.']],
     ['2.1.0', 'Dec 3, 2026', ['The whole app is now in English (only the French translations of vocabulary words remain).']],
     ['2.0.1', 'Dec 3, 2026', ['"Find the mistake": clearer instructions and a big "✓ No mistake" button for correct sentences.']],
     ['2.0.0', 'Dec 1, 2026', [
