@@ -58,10 +58,10 @@ window.CLESSON = {
 };
 
 window.CLEVELS = [
-  { n: 1, t: 'Foundations', style: 'Duolingo English Test style', weeks: 'Weeks 1–3', color: '#58cc02' },
-  { n: 2, t: 'Intermediate', style: 'IELTS style', weeks: 'Weeks 4–6', color: '#1cb0f6' },
-  { n: 3, t: 'Upper-intermediate', style: 'TOEFL / CAEL style', weeks: 'Weeks 7–9', color: '#ce82ff' },
-  { n: 4, t: 'Advanced', style: 'ELIP 3 ready', weeks: 'Weeks 10–12', color: '#ff9600' }
+  { n: 1, t: 'Foundations', style: 'Duolingo English Test style', weeks: 'Weeks 1–3', color: '#116EEE', dark: '#0B4FB3' },
+  { n: 2, t: 'Intermediate', style: 'IELTS style', weeks: 'Weeks 4–6', color: '#0E7490', dark: '#164E63' },
+  { n: 3, t: 'Upper-intermediate', style: 'TOEFL / CAEL style', weeks: 'Weeks 7–9', color: '#4F46E5', dark: '#312E81' },
+  { n: 4, t: 'Advanced', style: 'ELIP 3 ready', weeks: 'Weeks 10–12', color: '#1E3A8A', dark: '#101D42' }
 ];
 
 /* lesson: g = grammar id, f = fault family id, e = ELESSON key, c = CLESSON key. ex = exercise keys, pr = practice key */

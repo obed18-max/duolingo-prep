@@ -26,11 +26,12 @@
     const first = !c.done[node.id];
     c.done[node.id] = c.done[node.id] || A.today();
     A.addPoints(node.xp + (pct >= 90 ? 5 : 0));
+    const rc = A.S.recent || (A.S.recent = []); rc.push({ d: A.today(), t: Date.now(), id: node.id, n: node.name, u: CUNITS[node.unit].t, p: pct == null ? null : pct, xp: node.xp }); if (rc.length > 60) rc.shift();
     const d = A.day(); d.goal = true; d.nodes = (d.nodes || 0) + 1;
     const t = A.today();
     if (A.S.streak.last !== t) {
       A.S.streak.n = (A.S.streak.last === A.addDays(t, -1)) ? A.S.streak.n + 1 : 1;
-      A.S.streak.last = t; A.confetti(); A.toast('🔥 Daily goal reached! Streak: ' + A.S.streak.n + ' day' + (A.S.streak.n > 1 ? 's' : ''));
+      A.S.streak.last = t; A.S.streak.best = Math.max(A.S.streak.best || 0, A.S.streak.n); A.confetti(); A.toast('🔥 Daily goal reached! Streak: ' + A.S.streak.n + ' day' + (A.S.streak.n > 1 ? 's' : ''));
     } else if (first) A.toast('+' + node.xp + ' XP');
     A.save();
   }
@@ -61,13 +62,13 @@
     const items = [];
     CUNITS[i].lesson.forEach(spec => {
       const [k, id] = spec.split(':');
-      if (k === 'g') GRAMMAR.find(x => x.id === id).q.forEach(q => items.push({ q: q.s, o: q.o, a: q.a, w: q.w }));
-      if (k === 'f') { const f = FAULTS.find(x => x.id === id); f.items.forEach(it => { if (f.choice) items.push({ q: it.q, o: it.opts, a: it.a, w: it.why }); else if (it.bad) items.push({ q: 'Which sentence is correct?', o: [fixSentence(it), it.s], a: 0, w: f.title }); }); }
-      if (k === 'e') { if (id === 'paraphrase') ESKILL.paraphrase.forEach(p => items.push({ q: 'Best paraphrase of: "' + p.src + '"', o: p.o, a: p.a, w: p.w })); else ESKILL[id === 'apa' ? 'apa' : 'register'].forEach(q => items.push(q)); }
+      if (k === 'g') GRAMMAR.find(x => x.id === id).q.forEach(q => items.push({ q: q.s, o: q.o, a: q.a, w: q.w, c: 'grammar' }));
+      if (k === 'f') { const f = FAULTS.find(x => x.id === id); f.items.forEach(it => { if (f.choice) items.push({ q: it.q, o: it.opts, a: it.a, w: it.why, c: 'grammar' }); else if (it.bad) items.push({ q: 'Which sentence is correct?', o: [fixSentence(it), it.s], a: 0, w: f.title, c: 'grammar' }); }); }
+      if (k === 'e') { if (id === 'paraphrase') ESKILL.paraphrase.forEach(p => items.push({ q: 'Best paraphrase of: "' + p.src + '"', o: p.o, a: p.a, w: p.w })); else ESKILL[id === 'apa' ? 'apa' : 'register'].forEach(q => items.push(Object.assign({ c: id === 'apa' ? 'apa' : 'vocab' }, q))); }
       if (k === 'c') CLESSON[id].q.forEach(q => items.push(q));
     });
     const lot = i % Math.ceil(VOCAB.length / 8), words = VOCAB.slice(lot * 8, lot * 8 + 8);
-    A.pick(words, 3).forEach(w => items.push({ q: 'What does "' + w.w + '" mean?', o: [w.d].concat(A.pick(VOCAB.filter(v => v !== w), 3).map(v => v.d)), a: 0, w: w.w + ' = ' + w.d }));
+    A.pick(words, 3).forEach(w => items.push({ q: 'What does "' + w.w + '" mean?', o: [w.d].concat(A.pick(VOCAB.filter(v => v !== w), 3).map(v => v.d)), a: 0, w: w.w + ' = ' + w.d, c: 'vocab' }));
     return items;
   }
 
@@ -80,8 +81,8 @@
         A.runner.timer(null);
         if (p >= pages.length) { A.runner.close(true); return onDone(); }
         A.runner.progress(p / pages.length);
-        b.innerHTML = `<div class="instr">📘 ${esc(pages[p].h)}</div><div class="lesson">${pages[p].b}</div><p class="muted" style="text-align:center">${p + 1} / ${pages.length}</p>`;
-        f.innerHTML = `<div class="btns">${p > 0 ? '<button class="btn sec" id="cB">Back</button>' : ''}<button class="btn" id="cN">${p < pages.length - 1 ? 'Next' : 'Finish the lesson'}</button></div>`;
+        b.innerHTML = `<div class="qnum">Unit ${i + 1} · ${esc(CUNITS[i].t)} · Lesson ${p + 1} of ${pages.length}</div>${p === 0 ? `<div class="card soft" style="margin-top:10px"><b>Learning objectives</b><ul style="margin:6px 0 0;padding-left:18px">${objectives(i).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}<div class="lhead"><span class="ic">${A.icon('book')}</span><h2 style="margin:0">${esc(pages[p].h)}</h2></div><div class="lesson">${pages[p].b}</div>${p === pages.length - 1 ? `<div class="keyt"><b>Key takeaways</b><ul style="margin:6px 0 0;padding-left:18px">${pages.slice(0, -1).map(x => `<li>${esc(x.h)}</li>`).join('')}<li>8 new academic words</li></ul></div>` : ''}`;
+        f.innerHTML = `<div class="btns">${p > 0 ? '<button class="btn sec" id="cB">Back</button>' : ''}<button class="btn" id="cN">${p < pages.length - 1 ? 'Next' : 'Finish and continue to exercises'}</button></div>`;
         A.$('#cN').onclick = () => { p++; this.render(b, f); A.$('#rBody').scrollTop = 0; };
         if (A.$('#cB')) A.$('#cB').onclick = () => { p--; this.render(b, f); };
       }
@@ -95,18 +96,21 @@
         if (i >= items.length) {
           A.runner.timer(null); A.runner.progress(1);
           const pct = Math.round(ok / items.length * 100), pass = pct >= o.pass;
+          if (!this._st) { this._st = 1; const by = {}; items.forEach(x => { if (x.c && x._r != null) { (by[x.c] = by[x.c] || [0, 0])[0] += x._r; by[x.c][1]++; } }); Object.entries(by).forEach(([c, v]) => A.skillAdd && A.skillAdd(c, v[0] / v[1] * 100)); }
+          const wrong = items.filter(x => x._r === 0);
           b.innerHTML = `<div style="text-align:center;margin-top:30px">${A.mascot(pass)}<h2>${pass ? 'Passed!' : 'Not yet'}</h2><div style="font-size:2.6em;font-weight:800;color:${pass ? 'var(--green)' : 'var(--red)'}">${pct}%</div><p class="muted">${ok}/${items.length} correct · you need ${o.pass}% to pass</p></div>
-            ${pass ? '' : '<div class="card">Read the lesson again (the GUIDE button on the unit), then try again. Your mistakes will come back in Review.</div>'}`;
+            ${pass ? '' : '<div class="card soft">Read the lesson again (the Guide button on the unit), then try again. Your mistakes will come back in Review.</div>'}
+            ${wrong.length ? `<details><summary>Review incorrect answers (${wrong.length})</summary>${wrong.map(x => `<div class="corr"><b>${esc(x.q)}</b><span><s>${esc(x.o[x._j])}</s> → <ins>${esc(x.o[x.a])}</ins></span>${x.w ? `<small class="muted">${esc(x.w)}</small>` : ''}</div>`).join('')}</details>` : ''}`;
           f.innerHTML = `<button class="btn ${pass ? 'green' : ''}" id="qEnd">${pass ? 'Continue' : 'Close'}</button>`;
           A.$('#qEnd').onclick = () => { A.runner.close(true); onDone(pass, pct); };
           return;
         }
         const it = items[i], order = A.shuffle(it.o.map((_, j) => j));
         A.runner.progress(i / items.length);
-        b.innerHTML = `<div class="instr">${esc(o.title)} · ${i + 1}/${items.length}</div><div class="card" style="font-size:1.05em"><b>${esc(it.q)}</b></div>${order.map(j => `<button class="choice" data-j="${j}">${esc(it.o[j])}</button>`).join('')}<div id="qF"></div>`;
+        b.innerHTML = `<div class="qnum">${esc(o.title)} · Question ${i + 1} of ${items.length}</div><div class="card" style="font-size:1.05em;margin-top:10px"><b>${esc(it.q)}</b></div><div>${order.map(j => `<button class="choice" data-j="${j}">${esc(it.o[j])}</button>`).join('')}</div><div id="qF"></div>`;
         f.innerHTML = '';
         A.$$('.choice', b).forEach(x => x.onclick = () => {
-          const j = +x.dataset.j, good = j === it.a;
+          const j = +x.dataset.j, good = j === it.a; it._r = good ? 1 : 0; it._j = j;
           A.$$('.choice', b).forEach(c => { c.disabled = true; if (+c.dataset.j === it.a) c.classList.add('ok'); }); if (!good) x.classList.add('ko');
           if (good) { ok++; A.beep(true); } else { A.beep(false); A.logError({ cat: 'grammaire', src: 'course', wrong: it.o[j], right: it.o[it.a], ctx: it.q, why: it.w || '' }); }
           A.$('#qF').innerHTML = it.w ? `<div class="fb ${good ? 'ok' : 'ko'}"><p>${good ? '✓ ' : '✕ '}${esc(it.w)}</p></div>` : '';
@@ -141,10 +145,10 @@
     if (node.step === 'lesson') return lessonRun(i, done);
     if (node.step === 'ex') return chain(CUNITS[i].ex.map(k => EX[k]), done);
     if (node.step === 'pr') return EX[CUNITS[i].pr](done);
-    if (node.step === 'quiz') return quizRun(A.shuffle(quizItems(i)).slice(0, 8), { title: 'Quiz', pass: 80 }, (pass, pct) => { M.elip.lvl.add('A', pct, 'quiz'); if (pass) complete(node, pct); A.refresh(); });
+    if (node.step === 'quiz') return quizRun(A.shuffle(quizItems(i)).slice(0, 8).map(x => Object.assign({}, x)), { title: 'Quiz', pass: 80 }, (pass, pct) => { M.elip.lvl.add('A', pct, 'quiz'); if (pass) complete(node, pct); A.refresh(); });
     if (node.step === 'exam') {
       const prev = [i - 1, i - 2].filter(x => x >= 0).flatMap(x => A.pick(quizItems(x), 2));
-      return quizRun(A.shuffle(A.pick(quizItems(i), 8).concat(prev)).slice(0, 10), { title: 'Unit exam', pass: 75, sec: 480 }, (pass, pct) => { M.elip.lvl.add('A', pct, 'exam'); if (pass) complete(node, pct); A.refresh(); });
+      return quizRun(A.shuffle(A.pick(quizItems(i), 8).concat(prev)).slice(0, 10).map(x => Object.assign({}, x)), { title: 'Unit exam', pass: 75, sec: 480 }, (pass, pct) => { M.elip.lvl.add('A', pct, 'exam'); if (pass) complete(node, pct); A.refresh(); });
     }
     if (node.step === 'test') {
       const lv = CUNITS[i].lv;
@@ -156,53 +160,70 @@
     A.sheet(`<div class="shd"><h2>📘 Unit ${i + 1} guide</h2><button class="btn sec" style="width:auto;min-height:36px" onclick="App.closeSheet()">Close</button></div>${pages.map(p => `<h3>${esc(p.h)}</h3><div class="lesson">${p.b}</div>`).join('')}`);
   }
 
-  /* ---------- Learn page ---------- */
-  function weekStickers() {
-    const t = new Date(A.today() + 'T12:00'), dow = (t.getDay() + 6) % 7, out = [];
-    for (let k = 0; k < 7; k++) {
-      const d = A.addDays(A.today(), k - dow), on = !!(A.S.days[d] && A.S.days[d].goal), isT = d === A.today();
-      out.push(`<div style="flex:1;text-align:center"><div style="font-size:1.6em;filter:${on ? 'none' : 'grayscale(1) opacity(.35)'};${isT ? 'transform:scale(1.15)' : ''}">🔥</div><small class="muted" style="${isT ? 'font-weight:800;color:var(--accent)' : ''}">${'MTWTFSS'[k]}</small></div>`);
-    }
-    return out.join('');
+  /* ---------- Learn page (structured course) ---------- */
+  const MIN = { lesson: 8, ex: 12, pr: 15, quiz: 6, exam: 10, test: 35 };
+  const ICO = { lesson: 'book', ex: 'pen', pr: 'dumbbell', quiz: 'list', exam: 'clipboard', test: 'crown' };
+  const DESC = { lesson: 'Rules, examples, common mistakes, 8 new words', quiz: '8 questions · pass mark 80%', exam: 'Timed (8 min) · includes earlier units · pass mark 75%' };
+  function objectives(i) {
+    const u = CUNITS[i], heads = lessonPages(u, i).slice(0, -1).map(p => p.h.replace(/^\d+\.\s*/, ''));
+    return heads.slice(0, 3).concat(['Practise with ' + u.ex.map(k => EXNAME[k]).join(' and '), 'Apply it in: ' + EXNAME[u.pr]]);
   }
-  function quests() {
-    const d = A.day(), qs = [['⚡', 'Earn 50 XP', Math.min(d.pts, 50), 50], ['📘', 'Complete 2 steps', Math.min(d.nodes || 0, 2), 2], ['🎯', 'Score 90% in a quiz or exam', Object.entries(C().best).some(([id, v]) => v >= 90 && C().done[id] === A.today()) ? 1 : 0, 1]];
-    return qs.map(q => `<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="font-size:1.3em">${q[0]}</span><div style="flex:1"><b style="font-size:.9em">${q[1]}</b><div class="bar" style="margin:3px 0"><i style="width:${q[2] / q[3] * 100}%;background:#ffc800"></i></div></div><small class="muted">${q[2]}/${q[3]}</small></div>`).join('');
+  function unitStats(i) {
+    const ns = nodes().filter(n => n.unit === i && n.step !== 'test'), d = ns.filter(n => isDone(n.id)).length;
+    return { ns, d, pct: Math.round(d / ns.length * 100), min: ns.reduce((a, n) => a + MIN[n.step], 0), xp: ns.reduce((a, n) => a + n.xp, 0) };
   }
+  function actDesc(n) {
+    const u = CUNITS[n.unit];
+    if (n.step === 'ex') return u.ex.map(k => EXNAME[k]).join(' + ');
+    if (n.step === 'pr') return EXNAME[u.pr];
+    if (n.step === 'test') return LEVELTEST[u.lv].map(k => EXNAME[k]).join(', ');
+    return DESC[n.step];
+  }
+  function actRow(n, cur) {
+    const d = isDone(n.id), un = unlocked(n.id), best = C().best[n.id], isNext = cur && cur.id === n.id;
+    const cls = d ? 'done' : isNext ? 'next avail' : un ? 'avail' : 'locked';
+    const failed = !d && best == null && false;
+    const label = d ? (best != null && best < 100 && (n.step === 'quiz' || n.step === 'exam') ? 'Retry' : 'Review') : isNext ? (C().started && C().started[n.id] ? 'Continue' : 'Start') : un ? 'Start' : '';
+    return `<div class="act ${cls}${n.step === 'test' ? ' test' : ''}"><span class="ic">${A.icon(d ? 'check' : un ? ICO[n.step] : 'lock')}</span>
+      <span class="tx"><b>${esc(n.name)}</b><small>${esc(actDesc(n))}</small><br><small>${A.icon('clock', 'sm')} ${MIN[n.step]} min · ${A.icon('zap', 'sm')} ${n.xp} XP${best != null ? ' · best ' + best + '%' : ''}${d ? ' · completed' : ''}</small></span>
+      ${label ? `<button class="btn sm ${isNext ? '' : 'sec'}" data-node="${n.id}">${label}</button>` : `<span class="tag">${A.icon('lock', 'sm')} Locked</span>`}</div>`;
+  }
+  const open_ = {};
   function render(el) {
-    const all = nodes(), cur = current(), S = A.S, toStart = A.daysBetween(A.today(), ELIP.start);
-    const streak = S.streak.last >= A.addDays(A.today(), -1) ? S.streak.n : 0;
-    let html = `<h1>Learn</h1>
-      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔥 ${streak} day streak</b><small class="muted">${A.day().goal ? '✓ Today\'s sticker is lit' : 'Complete 1 step to light today\'s sticker'}</small></div><div style="display:flex;margin-top:8px">${weekStickers()}</div></div>
-      <div class="card"><b>Daily quests</b>${quests()}</div>
-      <div class="countdown">${toStart > 0 ? `<b>${toStart} days</b> until ELIP 3 (February 22) · target <b>${ELIP.goal}%</b>` : '<b>ELIP 3</b> · target <b>' + ELIP.goal + '%</b>'}</div>`;
+    const all = nodes(), cur = current(), done = all.filter(n => isDone(n.id)).length;
+    const curUnit = cur ? cur.unit : CUNITS.length - 1;
+    let html = `<div class="eyebrow">Your course</div><h1>ELIP 3 Academic English</h1>
+      <div class="card"><div class="hero">${A.ring ? A.ring(done / all.length * 100, Math.round(done / all.length * 100) + '%', 'complete', 84) : ''}
+        <div style="flex:1"><b>${cur ? 'Next: ' + esc(cur.name) : 'Course complete'}</b><br><small class="muted">${cur ? 'Level ' + CUNITS[cur.unit].lv + ' · Unit ' + (cur.unit + 1) + ' · ' + esc(CUNITS[cur.unit].t) : 'Every unit and level test is done.'}</small>
+        ${cur ? `<button class="btn sm" style="margin-top:10px" data-node="${cur.id}">${A.icon('play', 'sm')} Continue learning</button>` : ''}</div></div></div>`;
     CLEVELS.forEach(L => {
-      html += `<div class="sect" style="margin-top:26px">LEVEL ${L.n} · ${esc(L.t.toUpperCase())} · ${esc(L.style)} · ${esc(L.weeks)}</div>`;
-      CUNITS.forEach((u, i) => {
-        if (u.lv !== L.n) return;
-        const un = all.filter(n => n.unit === i && n.step !== 'test');
-        html += `<div style="background:${L.color};color:#fff;border-radius:16px;padding:14px 16px;margin:16px 0 6px;display:flex;justify-content:space-between;align-items:center">
-          <div><small style="opacity:.85;font-weight:700">LEVEL ${L.n}, UNIT ${i + 1}</small><div style="font-weight:800;font-size:1.1em">${esc(u.t)}</div></div>
-          <button class="btn" data-guide="${i}" style="width:auto;min-height:40px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5)">📘 GUIDE</button></div>`;
-        html += '<div style="position:relative;padding:34px 0 10px">';
-        un.forEach((n, k) => {
-          const d = isDone(n.id), isCur = cur && cur.id === n.id, off = [0, 60, 90, 60, 0][k] - 45;
-          html += `<div style="display:flex;justify-content:center;margin:10px 0"><div style="transform:translateX(${off}px);text-align:center;position:relative">
-            ${isCur ? `<div class="startbub" style="color:${L.color}">START</div>` : ''}
-            <button class="node" data-node="${n.id}" aria-label="${esc(n.name)}" style="background:${d || isCur ? L.color : 'var(--fill)'};box-shadow:0 6px 0 ${d || isCur ? 'rgba(0,0,0,.2)' : 'rgba(0,0,0,.08)'};${isCur ? 'outline:6px solid ' + L.color + '33' : ''}">${d ? '✓' : (isCur || unlocked(n.id)) ? n.icon : '🔒'}</button>
-            <div style="font-size:.75em;font-weight:700;margin-top:6px;color:${d || isCur ? 'inherit' : 'var(--text2)'}">${n.name}${C().best[n.id] != null ? ' · ' + C().best[n.id] + '%' : ''}</div></div></div>`;
-        });
-        html += '</div>';
+      const lu = CUNITS.map((u, i) => i).filter(i => CUNITS[i].lv === L.n);
+      const ln = all.filter(n => lu.includes(n.unit)), ld = ln.filter(n => isDone(n.id)).length;
+      const locked = !unlocked(ln[0].id);
+      html += `<div class="level${locked ? ' locked' : ''}" style="background:linear-gradient(135deg,${L.color},${L.dark})"><div class="eyebrow">Level ${L.n} · ${esc(L.weeks)}</div><h2>${esc(L.t)}</h2><p>${esc(L.style)} · ${lu.length} units + level test</p>
+        <div class="bar"><i style="width:${ld / ln.length * 100}%"></i></div><small style="color:rgba(255,255,255,.85)">${ld}/${ln.length} activities${locked ? ' · unlocks after Level ' + (L.n - 1) : ''}</small></div>`;
+      lu.forEach(i => {
+        const u = CUNITS[i], st = unitStats(i), isCur = i === curUnit && cur && cur.unit === i, isOpen = open_[i] != null ? open_[i] : isCur;
+        const status = st.d === st.ns.length ? '<span class="tag green">' + A.icon('check', 'sm') + ' Completed</span>' : st.d ? '<span class="tag blue">In progress</span>' : unlocked(st.ns[0].id) ? '<span class="tag blue">Available</span>' : '<span class="tag">' + A.icon('lock', 'sm') + ' Locked</span>';
+        html += `<div class="unit${isOpen ? ' open' : ''}${isCur ? ' cur' : ''}${st.d === st.ns.length ? ' done' : ''}" data-u="${i}">
+          <button class="uh" data-tog="${i}" aria-expanded="${isOpen}"><span class="num">${st.d === st.ns.length ? A.icon('check') : i + 1}</span>
+            <span class="tx"><b>Unit ${i + 1} · ${esc(u.t)}</b><small>${st.pct}% complete · ${st.min} min · ${st.xp} XP</small><div class="bar"><i style="width:${st.pct}%"></i></div></span>
+            ${status}<svg class="i caret" data-ico="chevdown">${A.iconPaths('chevdown')}</svg></button>
+          <div class="ub"><div class="obj"><b style="color:var(--text)">You will learn to</b><ul>${objectives(i).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+            <div class="meta"><button class="btn sm ghost" data-guide="${i}">${A.icon('book', 'sm')} Unit guide</button></div>
+            ${st.ns.map(n => actRow(n, cur)).join('')}</div></div>`;
         const t = all.find(n => n.unit === i && n.step === 'test');
-        if (t) { const d = isDone(t.id), isCur = cur && cur.id === t.id; html += `<div style="text-align:center;margin:14px 0 24px">${isCur ? `<div class="startbub" style="color:${L.color};position:relative;left:auto;transform:none;display:inline-block;margin-bottom:6px">START</div><br>` : ''}<button class="node" data-node="${t.id}" style="width:84px;height:84px;font-size:2em;background:${d || isCur ? '#ffc800' : 'var(--fill)'};box-shadow:0 6px 0 rgba(0,0,0,.15)">${d ? '👑' : isCur ? '👑' : '🔒'}</button><div style="font-weight:800;margin-top:6px">${esc(t.name)}<br><small class="muted">${esc(L.style)}</small></div></div>`; }
+        if (t) html += `<div class="unit${cur && cur.id === t.id ? ' cur open' : ' open'}"><div class="ub" style="display:block;border:0">${actRow(t, cur)}</div></div>`;
       });
     });
     el.innerHTML = html;
-    A.$$('[data-node]', el).forEach(b => b.onclick = () => open(all.find(n => n.id === b.dataset.node)));
+    A.$$('[data-node]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const n = all.find(x => x.id === b.dataset.node); (C().started || (C().started = {}))[n.id] = 1; open(n); });
     A.$$('[data-guide]', el).forEach(b => b.onclick = () => guide(+b.dataset.guide));
-    const c = A.$('.startbub', el); if (c) setTimeout(() => c.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
+    A.$$('[data-tog]', el).forEach(b => b.onclick = () => { const i = +b.dataset.tog, u = b.parentElement; const o = !u.classList.contains('open'); open_[i] = o; u.classList.toggle('open', o); b.setAttribute('aria-expanded', o); });
+    const c = A.$('.unit.cur', el); if (c && !render._scrolled) { render._scrolled = 1; setTimeout(() => window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 120), behavior: 'smooth' }), 200); }
   }
+  function stats() { const all = nodes(); return { all, done: all.filter(n => isDone(n.id)).length, cur: current(), MIN }; }
 
-  M.course = { render, nodes, open, current, complete, lessonPages, quizItems, guide };
-  A.pages.today = render;
+  M.course = { render, nodes, open, current, complete, lessonPages, quizItems, guide, stats, objectives, isDone, EXNAME };
+  A.pages.learn = render;
 })();

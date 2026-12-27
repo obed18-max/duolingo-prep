@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,26 +13,48 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<aside class="side" id="side" aria-label="Main navigation">
+  <div class="logo"><i>E3</i>ELIP 3 Prep</div>
+  <nav>
+    <button data-tab="home"><svg class="i" data-ico="home"></svg>Home</button>
+    <button data-tab="learn"><svg class="i" data-ico="book"></svg>Learn</button>
+    <button data-tab="path"><svg class="i" data-ico="dumbbell"></svg>Practice</button>
+    <button data-tab="vocab"><svg class="i" data-ico="library"></svg>Vocabulary</button>
+    <button data-tab="exam"><svg class="i" data-ico="clipboard"></svg>Exams</button>
+    <button data-tab="progress"><svg class="i" data-ico="chart"></svg>Progress</button>
+    <button data-tab="awards"><svg class="i" data-ico="award"></svg>Achievements</button>
+    <button data-tab="more"><svg class="i" data-ico="settings"></svg>Profile &amp; settings</button>
+  </nav>
+  <div class="foot" id="sideFoot"></div>
+</aside>
+
 <header class="hdr" id="hdr">
-  <span class="title" id="hdrTitle">ELIP 3 Prep</span>
-  <span class="badge" id="streak" aria-label="Day streak">🔥 0</span>
+  <span class="title" id="hdrTitle">Home</span>
+  <span class="pill fire" id="streak" aria-label="Day streak"></span>
+  <span class="pill xp" id="xpPill" aria-label="Total XP"></span>
+  <button class="iconbtn" id="themeBtn" aria-label="Switch theme"><svg class="i sm" data-ico="moon"></svg></button>
+  <span class="avatar" aria-hidden="true">OM</span>
 </header>
 
 <main>
-  <section id="p-today" class="on"></section>
+  <section id="p-home" class="on wide"></section>
+  <section id="p-learn"></section>
   <section id="p-path"></section>
+  <section id="p-vocab"></section>
   <section id="p-exam"></section>
-  <section id="p-progress"></section>
+  <section id="p-progress" class="wide"></section>
+  <section id="p-awards"></section>
   <section id="p-more"></section>
 </main>
 
-<!-- Lecteur d'exercice plein écran -->
 <div class="runner" id="runner" role="dialog" aria-modal="true">
   <div class="rhead">
-    <button class="icbtn" id="rClose" aria-label="Close">✕</button>
+    <button class="icbtn" id="rClose" aria-label="Close"><svg class="i" data-ico="x"></svg></button>
     <div class="prog"><i id="rProg" style="width:0"></i></div>
     <span class="timer" id="rTimer"></span>
   </div>
@@ -45,11 +67,11 @@
 <div class="toast" id="toast" role="status"></div>
 
 <nav class="tabs" id="tabs">
-  <button data-tab="today" class="on" aria-label="Learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Learn</button>
-  <button data-tab="path" aria-label="Practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Practice</button>
-  <button data-tab="exam" aria-label="Exams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Exams</button>
-  <button data-tab="progress" aria-label="Progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
-  <button data-tab="more" aria-label="More"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button>
+  <button data-tab="home"><svg class="i" data-ico="home"></svg>Home</button>
+  <button data-tab="learn"><svg class="i" data-ico="book"></svg>Learn</button>
+  <button data-tab="path"><svg class="i" data-ico="dumbbell"></svg>Practice</button>
+  <button data-tab="progress"><svg class="i" data-ico="chart"></svg>Progress</button>
+  <button data-tab="more"><svg class="i" data-ico="menu"></svg>More</button>
 </nav>
 
 <script src="js/data/fib.js"></script>
@@ -84,6 +106,7 @@
 <script src="js/pages.js"></script>
 <script src="js/elip-pages.js"></script>
 <script src="js/modules/course.js"></script>
+<script src="js/ui.js"></script>
 <script>App.boot()</script>
 </body>
 </html>

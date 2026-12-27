@@ -47,11 +47,12 @@
     return new Promise(res => {
       let i = 0, ok = 0;
       const show = () => {
-        if (i >= qs.length) return res(ok);
+        if (i >= qs.length) { if (A.skillAdd && o.src === 'apa' && qs.length) A.skillAdd('apa', ok / qs.length * 100); return res(ok); }
         const q = qs[i], order = q.k === 'tfng' ? [0, 1, 2] : A.shuffle(q.o.map((_, j) => j));
-        b.innerHTML = `<div class="instr">${esc(o.title)} · ${i + 1}/${qs.length}</div>${o.reread ? `<details><summary>Read again</summary>${o.reread}</details>` : ''}
+        const qh = `<div class="qnum">${esc(o.title)} · Question ${i + 1} of ${qs.length}</div>${o.reread ? `<details class="qmob"><summary>Show the text again</summary>${o.reread}</details>` : ''}
           ${q.k === 'tfng' ? '<p class="muted">True / False / Not Given (IELTS)</p>' : ''}<div class="card" style="font-size:1.05em"><b>${esc(q.q)}</b></div>
-          ${order.map(j => `<button class="choice" data-j="${j}">${esc(q.o[j])}</button>`).join('')}<div id="qF"></div>`;
+          <div>${order.map(j => `<button class="choice" data-j="${j}">${esc(q.o[j])}</button>`).join('')}</div><div id="qF"></div>`;
+        b.innerHTML = o.reread ? `<div class="qsplit"><aside class="qside"><div class="eyebrow" style="margin-bottom:8px">Source</div>${o.reread}</aside><div>${qh}</div></div>` : qh;
         f.innerHTML = '';
         A.$$('.choice', b).forEach(x => x.onclick = () => {
           const j = +x.dataset.j, good = j === q.a;
@@ -79,8 +80,8 @@
     let t0;
     run([
       (b, f) => new Promise(r => {
-        b.innerHTML = `<div class="instr">📖 ${esc(R.t)}</div><div class="card muted">Read the whole text (≈ 6 min), then answer 8 questions: main idea, detail, True/False/Not Given, vocabulary, inference, author's purpose. Tap a word to see its translation.</div><div class="passage" style="line-height:1.6">${passageHtml(R)}</div>`;
-        f.innerHTML = '<button class="btn" id="go">I have read it: go to the questions</button>'; t0 = Date.now(); A.runner.timer(opts.exam ? 1200 : null); A.$('#go').onclick = r;
+        b.innerHTML = `<div class="textsize"><button data-ts="-" aria-label="Smaller text">A−</button><button data-ts="+" aria-label="Bigger text">A+</button></div><div class="instr">${esc(R.t)}</div><div class="card soft muted">Read the whole text (≈ 6 min), then answer 8 questions: main idea, detail, True/False/Not Given, vocabulary, inference, author's purpose. Tap a word to see its translation.</div><div class="passage" style="line-height:1.6">${passageHtml(R)}</div>`;
+        f.innerHTML = '<button class="btn" id="go">I have read it: go to the questions</button>'; t0 = Date.now(); A.runner.timer(opts.exam ? 1200 : null); A.$('#go').onclick = r; if (A.textSize) A.textSize(b);
       }),
       async (b, f) => { const ok = await askQs(b, f, R.q, { title: 'Questions', src: 'reading', reread: passageHtml(R) }); R._ok = ok; },
       (b, f) => result(b, f, 'R', Math.round(R._ok / R.q.length * 100), 'Analytical reading', `<p class="muted" style="text-align:center">${R._ok}/${R.q.length} · ${Math.round((Date.now() - t0) / 60000)} min</p>`)
@@ -129,7 +130,7 @@
     if (!(A.ai && A.ai.sample) || !text) return null;
     const rub = (kind === 'oral' ? ERUBRIC.speaking : ERUBRIC.writing).map(r => `${r[0]} (/${r[1]}) : ${r[2]}`).join('\n');
     try {
-      return await A.ai.sample.json(`You are an ELIP 3 instructor (University of Windsor, academic English, B2+/C1 level, pass mark 75%). Assess this work by Obed (a French speaker) with this rubric:\n${rub}\nTask: ${prompt}\nResponse${kind === 'oral' ? ' (speech transcript)' : ''}: """${text}"""\nBe demanding and realistic. Write all comments in simple English. Reply ONLY with JSON: {"criteres":[{"nom":"criterion name","note":n,"sur":n,"commentaire":"1 sentence"}],"total":integer percentage,"priorite":"the number 1 thing to improve","amelioree":"the same text rewritten at an 85% ELIP 3 level, keeping his ideas","erreurs":[{"faux":"...","juste":"...","type":"grammaire|orthographe|majuscule|pluriel|adj-s|calque|collocation|ponctuation|registre","pourquoi":"short explanation"}]}`, { modelTier: 'default' });
+      return await A.ai.sample.json(`You are an ELIP 3 instructor (University of Windsor, academic English, B2+/C1 level, pass mark 75%). Assess this work by Obed (a French speaker) with this rubric:\n${rub}\nTask: ${prompt}\nResponse${kind === 'oral' ? ' (speech transcript)' : ''}: """${text}"""\nBe demanding and realistic. Respect the task instructions: if the task asks for ONE paragraph, do not penalise the absence of several paragraphs. Never invent sources or references. Write all comments in simple English. Reply ONLY with JSON: {"criteres":[{"nom":"criterion name","note":n,"sur":n,"commentaire":"1 sentence","force":"one strength","faiblesse":"one weakness","conseil":"one practical recommendation"}],"total":integer percentage,"priorite":"the number 1 thing to improve","amelioree":"the same text rewritten at an 85% ELIP 3 level, keeping his ideas","erreurs":[{"faux":"...","juste":"...","type":"grammaire|orthographe|majuscule|pluriel|adj-s|calque|collocation|ponctuation|registre","pourquoi":"short explanation"}]}`, { modelTier: 'default' });
     } catch (e) { return null; }
   }
   async function correctWriting(b, f, o) {
@@ -137,7 +138,7 @@
     const auto = autoScore(o.text, o.kind, o.target);
     const rep = M.prod.report(o.text, o.target, { src: 'ecrit' });
     b.innerHTML = `<div class="instr">Feedback</div><div class="card"><p class="muted">${esc(o.q)}</p><p style="white-space:pre-wrap">${esc(o.text) || '<i>(empty)</i>'}</p></div>
-      <div id="aiBox"><div class="card"><h3>Rubric (automatic estimate): ${auto.pct}%</h3>${auto.crit.map(c => `<div style="display:flex;justify-content:space-between"><span>${esc(c[0])}</span><b>${c[1]}/${c[2]}</b></div>`).join('')}
+      <div id="aiBox"><div class="card"><div class="eyebrow">Automatic estimate</div><h2 style="margin:4px 0 8px">${auto.pct}<small class="muted">/100</small></h2>${auto.crit.map(c => `<div class="crit"><div class="top"><span>${esc(c[0])}</span><span>${c[1]}/${c[2]}</span></div><div class="bar"><i style="width:${c[1] / c[2] * 100}%"></i></div></div>`).join('')}
       <p class="muted">${A.ai && A.ai.sample ? '🤖 Claude is grading with the full rubric…' : 'The Claude version of the app grades with the full rubric (arguments, nuance, sources). Here: length, structure, accuracy, vocabulary, linking words.'}</p></div></div>${rep.html}
       ${o.model ? `<details><summary>📗 Model essay</summary><p style="white-space:pre-wrap">${esc(o.model)}</p></details>` : ''}`;
     f.innerHTML = '<button class="btn" id="eN" disabled>…</button>';
@@ -146,8 +147,7 @@
     if (ai && ai.total != null) {
       pct = Math.round(ai.total); improved = ai.amelioree;
       (ai.erreurs || []).slice(0, 15).forEach(e => A.logError({ cat: A.CATS[e.type] ? e.type : 'grammaire', src: 'ia-ecrit', wrong: e.faux, right: e.juste, ctx: o.text.slice(0, 120), why: e.pourquoi }));
-      A.$('#aiBox').innerHTML = `<div class="card"><h3>🤖 ELIP rubric (Claude): ${pct}%</h3>${(ai.criteres || []).map(c => `<p><b>${esc(c.nom)}</b> ${c.note}/${c.sur}<br><small class="muted">${esc(c.commentaire)}</small></p>`).join('')}<div class="fb warn"><b>Priority:</b> ${esc(ai.priorite || '')}</div>
-        ${(ai.erreurs || []).length ? ai.erreurs.slice(0, 15).map(e => `<p><s style="color:var(--red)">${esc(e.faux)}</s> → <b style="color:var(--green)">${esc(e.juste)}</b><br><small class="muted">${esc(e.pourquoi)}</small></p>`).join('') : ''}</div>`;
+      A.$('#aiBox').innerHTML = A.feedbackHtml ? A.feedbackHtml(ai, pct) : `<div class="card"><h3>ELIP rubric (Claude): ${pct}%</h3></div>`;
     }
     f.innerHTML = '<button class="btn" id="eN">Continue</button>';
     await new Promise(r => A.$('#eN').onclick = r);

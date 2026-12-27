@@ -9,7 +9,7 @@
     return new Promise(res => {
       let i = 0, ok = 0;
       const show = () => {
-        if (i >= items.length) return res(ok);
+        if (i >= items.length) { if (A.skillAdd && items.length) A.skillAdd(opts.src === 'grammar' ? 'grammar' : opts.src === 'vocabulaire' ? 'vocab' : null, ok / items.length * 100); return res(ok); }
         const it = items[i], order = A.shuffle(it.o.map((_, j) => j));
         A.runner.progress((opts.base || 0) + (i / items.length) * (opts.span || 1));
         body.innerHTML = `<div class="instr">${esc(opts.title || 'Exercice')} · ${i + 1}/${items.length}</div>${it.extra ? `<p class="muted">${esc(it.extra)}</p>` : ''}<div class="card" style="font-size:1.1em">${it.qHtml || esc(it.q)}</div>

@@ -11,7 +11,8 @@
         <textarea id="wTx" autocapitalize="sentences" spellcheck="false" autocorrect="off" style="min-height:${o.tall ? 220 : 130}px;margin-top:10px" placeholder="Write here…"></textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="wc" id="wWc">0 / ${o.target} words</span><span class="muted" id="wPace"></span></div>
         <div class="bar"><i id="wBar" style="width:0"></i></div>
-        ${o.starters ? `<details><summary>🧱 Sentence starters (tap to insert)</summary>${STARTERS.map(s => s[1].map(x => `<button class="chip" data-st="${esc(x)}">${esc(x)}</button>`).join('')).join('')}</details>` : ''}`;
+        ${o.starters ? `<details><summary>Sentence starters (tap to insert)</summary>${STARTERS.map(s => s[1].map(x => `<button class="chip" data-st="${esc(x)}">${esc(x)}</button>`).join('')).join('')}</details>` + (A.writingAids ? A.writingAids() : '') : ''}
+        <p class="muted" id="wDraft" style="font-size:.78em;margin-top:6px"></p>`;
       foot.innerHTML = `<button class="btn" id="wDone">Finish</button>`;
       const tx = A.$('#wTx'), t0 = Date.now();
       let finished = false;
@@ -24,11 +25,15 @@
         const expected = Math.round(o.target * Math.min(1, el / (o.sec * .85)));
         A.$('#wPace').textContent = el > 10 ? (n >= expected ? '✓ on pace' : '⏩ speed up (' + expected + ' expected)') : '';
       };
-      tx.addEventListener('input', upd);
+      const dkey = 'w:' + String(o.instr + (o.promptHtml || '')).length + ':' + String(o.promptHtml || '').replace(/<[^>]+>/g, '').slice(0, 60);
+      const drafts = A.S.drafts || (A.S.drafts = {});
+      if (drafts[dkey] && drafts[dkey].t) { tx.value = drafts[dkey].t; A.$('#wDraft').textContent = 'Draft restored from ' + drafts[dkey].d + '.'; }
+      let dT; tx.addEventListener('input', () => { clearTimeout(dT); dT = setTimeout(() => { drafts[dkey] = { t: tx.value, d: A.today() }; A.save(); A.$('#wDraft') && (A.$('#wDraft').textContent = 'Draft saved automatically.'); }, 800); });
+      tx.addEventListener('input', upd); if (tx.value) setTimeout(upd, 0);
       const pi = setInterval(() => { if (!document.body.contains(tx)) clearInterval(pi); else upd(); }, 3000);
       A.$$('[data-st]', body).forEach(b => b.onclick = () => { const s = tx.selectionStart; tx.value = tx.value.slice(0, s) + (s && !/\s$/.test(tx.value.slice(0, s)) ? ' ' : '') + b.dataset.st + ' ' + tx.value.slice(s); tx.focus(); upd(); });
       setTimeout(() => tx.focus(), 300);
-      const end = () => { if (finished) return; finished = true; clearInterval(pi); A.runner.stopTimer(); tx.disabled = true; res({ text: tx.value.trim(), sec: Math.round((Date.now() - t0) / 1000) }); };
+      const end = () => { if (finished) return; finished = true; delete drafts[dkey]; A.save(); clearInterval(pi); A.runner.stopTimer(); tx.disabled = true; res({ text: tx.value.trim(), sec: Math.round((Date.now() - t0) / 1000) }); };
       A.$('#wDone').onclick = end;
       A.runner.timer(o.sec, end);
     });

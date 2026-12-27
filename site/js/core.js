@@ -1,8 +1,9 @@
 /* DET Prep — cœur : stockage, répétition espacée, carnet d'erreurs, interface, voix, sauvegarde. */
 (function () {
   'use strict';
-  const VERSION = '3.0.0';
+  const VERSION = '4.0.0';
   const CHANGELOG = [
+    ['4.0.0', 'Dec 27, 2026', ['Complete redesign: new academic look (blue and white, Inter font, line icons), full dark mode with a theme switch.', 'New Home dashboard: countdown, Continue learning, course %, XP, streaks, study time, weekly activity, quests, skills, recommendations.', 'Learn: structured course with expandable unit cards, objectives, duration, XP and Start / Continue / Review / Retry buttons.', 'Desktop: left sidebar, reading passage next to the questions, wider dashboards.', 'New pages: Vocabulary and Achievements (badges, records, weekly challenges).', 'Writing: automatic draft saving, linking words, academic vocabulary, structure guide, APA reminder; new feedback dashboard with corrections.', 'Your progress and all content are kept.']],
     ['3.0.0', 'Dec 27, 2026', ['New Learn tab: a Duolingo-style course path with 4 levels (DET style → IELTS → TOEFL/CAEL → ELIP 3) and 24 units.', 'Each unit: Lesson → Exercises → Practice → Quiz → Unit exam. A level test closes each level.', 'Daily fire stickers light up when you complete at least one step, plus daily quests.']],
     ['2.2.0', 'Dec 27, 2026', ['A short lesson now comes before the APA, academic register and paraphrasing questions.', 'New "Lesson" rows in Practice to reread these courses any time.']],
     ['2.1.0', 'Dec 3, 2026', ['The whole app is now in English (only the French translations of vocabulary words remain).']],
@@ -158,10 +159,10 @@
   function closeSheet() { $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
 
   // Lecteur plein écran. Un module fournit {title, render(body, foot), onClose}
-  let RUN = null, timerI = null;
+  let RUN = null, timerI = null, runT0 = 0;
   const runner = {
     open(mod) {
-      RUN = mod; $('#runner').classList.add('on'); document.body.style.overflow = 'hidden';
+      RUN = mod; if (!runT0) runT0 = Date.now(); $('#runner').classList.add('on'); document.body.style.overflow = 'hidden';
       this.progress(0); this.timer(null); mod.render($('#rBody'), $('#rFoot'));
     },
     async close(force) {
@@ -172,6 +173,7 @@
       if (!RUN) return;
       if (!force && App.onQuit) { const q = App.onQuit; App.onQuit = null; q(); }
       const m = RUN; RUN = null; this.timer(null);
+      if (runT0) { const dd = day(); dd.sec = (dd.sec || 0) + Math.min(7200, Math.round((Date.now() - runT0) / 1000)); runT0 = 0; save(); }
       $('#runner').classList.remove('on'); document.body.style.overflow = '';
       $('#rBody').innerHTML = ''; $('#rFoot').innerHTML = '';
       if (m.onClose) m.onClose();
@@ -271,17 +273,21 @@
     const dark = st.theme === 'dark' || (st.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     r.dataset.theme = dark ? 'dark' : 'light'; r.dataset.size = st.size;
   }
-  function renderHeader() { $('#streak').textContent = '🔥 ' + (S.streak.last >= addDays(today(), -1) ? S.streak.n : 0); }
+  function renderHeader() {
+    const n = S.streak.last >= addDays(today(), -1) ? S.streak.n : 0, ic = App.icon || (() => '');
+    $('#streak').innerHTML = ic('flame', 'sm') + n; $('#xpPill').innerHTML = ic('zap', 'sm') + S.points + ' XP';
+    if (App.renderChrome) App.renderChrome();
+  }
 
   /* ---------- navigation ---------- */
-  const TITLES = { today: 'Learn', path: 'Practice', exam: 'Exams', progress: 'Progress', more: 'More' };
+  const TITLES = { home: 'Home', learn: 'Learn', path: 'Practice', vocab: 'Vocabulary', exam: 'Exams', progress: 'Progress', awards: 'Achievements', more: 'Profile & settings', today: 'Today' };
   const pages = {};
-  let current = 'today';
+  let current = 'home';
   function show(tab) {
     current = tab;
     $$('main>section').forEach(s => s.classList.toggle('on', s.id === 'p-' + tab));
-    $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-    $('#hdrTitle').textContent = TITLES[tab];
+    $$('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab || (b.closest('#tabs') && b.dataset.tab === 'more' && ['vocab', 'exam', 'awards'].includes(tab))));
+    $('#hdrTitle').textContent = TITLES[tab] || '';
     scrollTo(0, 0);
     if (pages[tab]) pages[tab]($('#p-' + tab));
   }
@@ -290,7 +296,7 @@
   function boot() {
     load(); if (S.settings.realKeep != null) { S.settings.reread = S.settings.realKeep; S.settings.realKeep = null; } applySettings(); renderHeader();
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings);
-    $$('#tabs button').forEach(b => b.onclick = () => show(b.dataset.tab));
+    $$('[data-tab]').forEach(b => b.onclick = () => show(b.dataset.tab));
     $('#rClose').onclick = () => runner.close();
     $('#scrim').onclick = closeSheet;
     addEventListener('scroll', () => $('#hdr').classList.toggle('small', scrollY > 20), { passive: true });
@@ -302,7 +308,7 @@
     addEventListener('touchstart', function unlock() { try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) { } removeEventListener('touchstart', unlock); }, { once: true });
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
     if (S.lastVersion !== VERSION) { const first = !S.lastVersion; S.lastVersion = VERSION; save(); if (!first) setTimeout(() => App.pages.news(), 600); }
-    show('today');
+    show('home');
   }
 
   window.App = {
