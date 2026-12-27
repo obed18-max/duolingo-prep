@@ -1,8 +1,9 @@
 /* DET Prep — cœur : stockage, répétition espacée, carnet d'erreurs, interface, voix, sauvegarde. */
 (function () {
   'use strict';
-  const VERSION = '2.2.0';
+  const VERSION = '3.0.0';
   const CHANGELOG = [
+    ['3.0.0', 'Dec 27, 2026', ['New Learn tab: a Duolingo-style course path with 4 levels (DET style → IELTS → TOEFL/CAEL → ELIP 3) and 24 units.', 'Each unit: Lesson → Exercises → Practice → Quiz → Unit exam. A level test closes each level.', 'Daily fire stickers light up when you complete at least one step, plus daily quests.']],
     ['2.2.0', 'Dec 27, 2026', ['A short lesson now comes before the APA, academic register and paraphrasing questions.', 'New "Lesson" rows in Practice to reread these courses any time.']],
     ['2.1.0', 'Dec 3, 2026', ['The whole app is now in English (only the French translations of vocabulary words remain).']],
     ['2.0.1', 'Dec 3, 2026', ['"Find the mistake": clearer instructions and a big "✓ No mistake" button for correct sentences.']],
@@ -273,7 +274,7 @@
   function renderHeader() { $('#streak').textContent = '🔥 ' + (S.streak.last >= addDays(today(), -1) ? S.streak.n : 0); }
 
   /* ---------- navigation ---------- */
-  const TITLES = { today: 'ELIP 3 Prep', path: 'Practice', exam: 'Exams', progress: 'Progress', more: 'More' };
+  const TITLES = { today: 'Learn', path: 'Practice', exam: 'Exams', progress: 'Progress', more: 'More' };
   const pages = {};
   let current = 'today';
   function show(tab) {

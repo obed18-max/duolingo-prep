@@ -159,3 +159,9 @@ details summary{font-weight:600;cursor:pointer;min-height:28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .tw{cursor:pointer;border-radius:3px}.tw:active{background:var(--fill)}
 .lesson{background:var(--card);border-radius:var(--r);padding:16px;line-height:1.55}.lesson .card{background:var(--card2);margin:10px 0;padding:12px}.lesson table{margin:8px 0}.lesson ol{padding-left:20px}.lesson li{margin:6px 0}
+
+/* Course path (v3) */
+.node{width:72px;height:72px;border-radius:50%;border:0;font-size:1.7em;color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .1s}
+.node:active{transform:translateY(4px)}
+.startbub{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--card,#fff);border:2px solid var(--sep,#e5e5e5);border-radius:12px;padding:4px 12px;font-weight:800;font-size:.8em;white-space:nowrap;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{margin-top:-5px}}
